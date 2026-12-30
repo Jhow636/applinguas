@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DATA, LANGS, cleanState } from "../src/core.js";
 import { freePlan, soundPlan } from "../src/exercises.js";
-import { grammarParts } from "../src/explain.js";
+import { cellSpeech, grammarParts, tableParts } from "../src/explain.js";
 import { CELLS, PHRASES } from "../src/gloss-it.js";
 import { checkTranslation, romaji } from "../src/translate.js";
 import { heardReason, mistake, reason, rich } from "../src/why.js";
@@ -87,4 +87,13 @@ test("sessões de pronúncia e de tradução", () => {
   assert.match(heardReason("libro", "libri"), /vogal final/);
   const c = cleanState({ it: { free: { units: [2, 99, "x"] }, done: { "p-3": 1, "p-x": 1 } } });
   assert.deepEqual([c.it.free.units, Object.keys(c.it.done)], [[2], ["p-3"]]);
+});
+
+test("tabelas: só o italiano é falado, e a conjugação vai com o pronome", () => {
+  const t = (i) => DATA.it.units[i].grammar.table;
+  assert.equal(tableParts("it", t(0))[0].text, "essere: io sono, tu sei, lui è, noi siamo, voi siete, loro sono");
+  assert.equal(tableParts("it", t(3))[1].text, "lo zaino, gli zaini");
+  assert.equal(cellSpeech(t(0), 0, 0), "");
+  assert.equal(cellSpeech(t(39), 1, 0), "Credo che");
+  for (const u of DATA.it.units) if (u.grammar.table) for (const p of tableParts("it", u.grammar.table)) assert.ok(p.text && !/undefined|masc|fem\.|…|\+/.test(p.text), p.text);
 });

@@ -40,7 +40,7 @@ export function picker(lang, open = false, kind = "duel") {
     <div class="chips" role="group" aria-label="Níveis">${chip("all", "Tudo", !units.length)}${levels(lang).map((l, i) => chip(`L${i}`, l.name, on(l.units))).join("")}</div>
     <details ${open ? "open" : ""}><summary>Escolher tópicos</summary>${levels(lang).map((l) => `<h4>${l.name}</h4>${l.units.map((i) =>
       `<label class="topic"><input type="checkbox" data-scope="U${i}" ${units.includes(i) ? "checked" : ""}>${esc(DATA[lang].units[i].title)}</label>`).join("")}`).join("")}</details>
-    <p class="sub" role="status">${kind === "free" ? `${Math.min(FREE, DATA[lang].units.reduce((n, u, i) => n + (!units.length || units.includes(i) ? u.sents.length : 0), 0))} frases` : `${available(lang, units, MAX)} perguntas`}: ${esc(scopeLabel(lang, units))}.</p></section>`;
+    <p class="sub" role="status">${kind === "free" ? `${Math.min(FREE, DATA[lang].units.reduce((n, u, i) => n + (!units.length || units.includes(i) ? u.sents.length : 0), 0))} frases` : `${available(lang, units, MAX)} perguntas`}: ${kind === "free" && !units.length ? "temas a que você já chegou" : esc(scopeLabel(lang, units))}.</p></section>`;
 }
 
 function change(el) {
@@ -50,7 +50,7 @@ function change(el) {
   d.units = v === "all" ? [] : cleanUnits(lang, off ? d.units.filter((i) => !list.includes(i)) : [...d.units, ...list]);
   save();
   box.outerHTML = picker(lang, box.querySelector("details").open, box.dataset.kind);
-  document.querySelector(`[data-picker] [data-scope="${v}"]`)?.focus({ preventScroll: true });
+  document.querySelector(`[data-kind="${box.dataset.kind}"] [data-scope="${v}"]`)?.focus({ preventScroll: true });
 }
 globalThis.document?.addEventListener("click", (ev) => { const b = ev.target.closest("button[data-scope]"); if (b) change(b); });
 globalThis.document?.addEventListener("change", (ev) => { if (ev.target.matches("input[data-scope]")) change(ev.target); });

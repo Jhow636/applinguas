@@ -4,6 +4,7 @@ import { DATA } from "./data.js";
 import "./data-ja.js";
 import "./data-ru.js";
 import "./data-it.js";
+import { cellSpeech } from "./explain.js";
 
 // Troque aqui a voz e rode `npm run audio` de novo.
 export const VOICES = { ja: "ja-JP-NanamiNeural", ru: "ru-RU-SvetlanaNeural", it: "it-IT-ElsaNeural" };
@@ -36,6 +37,7 @@ export function allClips(items) {
     const texts = [
       ...[...items[lang].values()].map(speechText),
       ...DATA[lang].units.flatMap((u) => u.sents.map(speechText)),
+      ...DATA[lang].units.flatMap(({ grammar: { table } }) => (table || []).flatMap((row, r) => row.map((_, c) => cellSpeech(table, r, c)).filter(Boolean))),
       ...DATA[lang].sounds.flatMap((s) => [...s.pair.map(([w]) => clean(w)), ...(s.ear || []).flatMap(([a, b]) => [a, b])]),
     ];
     for (const text of texts) out.set(clipId(lang, text), { lang, text });

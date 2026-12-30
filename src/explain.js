@@ -43,3 +43,20 @@ export function speechParts(lang, body) {
   });
   return parts.map((p) => ({ lang: p.lang, text: p.text.replace(/[“”〜+()]/g, " ").replace(/(^|\s)-(?=\p{L})/gu, "$1").replace(/[-\s]+$/, "").replace(/\s+/g, " ").trim() }));
 }
+
+/* ---------- Tabelas (só o italiano tem) ---------- */
+const VERB = /(are|ere|ire|arsi)$/, HEAD = new Set("il lo la i gli le".split(" "));
+// O que falar em cada célula, ou "" quando ela é um rótulo em português ou só uma terminação.
+export function cellSpeech(table, r, c) {
+  const t = table[r][c].replace("…", "").trim();
+  if (!r) return VERB.test(t) || HEAD.has(t) ? t : "";
+  return /^-|^(masc|fem)\.|^(real|possível|irreal)$/.test(t) ? "" : t;
+}
+// A tabela inteira: conjugações vão verbo por verbo, com o pronome (“io sono, tu sei”); as outras, linha por linha.
+export function tableParts(lang, table) {
+  const rows = table.map((_, i) => i).slice(1), say = (r, c) => cellSpeech(table, r, c);
+  const lines = VERB.test(table[0][1])
+    ? table[0].slice(1).map((_, k) => `${say(0, k + 1)}: ${rows.map((r) => `${table[1][0] === "io" ? `${say(r, 0).split(",")[0]} ` : ""}${say(r, k + 1)}`).join(", ")}`)
+    : rows.map((r) => table[r].map((_, c) => say(r, c)).filter(Boolean).join(", "));
+  return lines.map((text) => ({ lang, text }));
+}

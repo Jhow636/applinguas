@@ -1,16 +1,17 @@
 import { DATA, ITEMS, LANGS, addDays, addXP, dayKey, dueItems, esc, replaceState, save, shuffle, state, streak } from "./core.js";
-import { grammarPlan, reviewPlan, soundPlan, studyPlan } from "./exercises.js";
-import { startFree, startSession } from "./session.js";
+import { freePlan, grammarPlan, reviewPlan, soundPlan, studyPlan } from "./exercises.js";
+import { startSession } from "./session.js";
 import { canRecognize, canRecord, recognize, startRecording, stopRecording } from "./speech.js";
 import { grammarBody, icon, reading } from "./ui.js";
 import { Voice, clipFiles, sayItem } from "./voice.js";
 import { chime } from "./chime.js";
 import { duelCard, startDuel } from "./duel.js";
 import { leagueCard } from "./league.js";
+import { FREE, picker } from "./scope.js";
 import { friendCard, resumeOnline, startOnline } from "./online.js";
 
 const app = document.getElementById("app");
-const TABS = [["home", "Hoje", "home"], ["path", "Lições", "path"], ["script", "Escrita", "pen"], ["speak", "Pronúncia", "mic"], ["grammar", "Gramática", "book"]];
+const TABS = [["home", "Hoje", "home"], ["path", "Lições", "path"], ["script", "Escrita", "pen"], ["free", "Traduzir", "translate"], ["speak", "Pronúncia", "mic"], ["grammar", "Gramática", "book"]];
 const lessons = () => (data().grammarOnly ? ["Aprender", "Praticar"] : ["Palavras 1", "Palavras 2", "Gramática e frases"]);
 const tabs = () => TABS.filter(([id]) => !data().grammarOnly || id !== "script");
 // Título de nível (A1, A2…) antes da primeira unidade de cada um.
@@ -52,7 +53,7 @@ const VIEWS = {
     return `<section class="hero"><p>${data().grammarOnly ? "Frase do dia" : "Palavra do dia"}</p><p class="glyph ${word.type}" lang="${state.lang}">${esc(word.w)}</p>${reading(word)}<p class="mean">${esc(word.ans)}</p>
       ${hasVoice() ? `<button class="play" data-act="say" data-v="${esc(word.id)}" aria-label="Ouvir">${icon("sound")}</button>` : ""}</section>
       <div class="actions">${review}${go}${!review && !go ? "<p>Você terminou todas as lições. As revisões aparecem aqui quando chegar a hora.</p>" : ""}</div>
-      <section class="panel rival"><div><h2>Tradução livre</h2><p class="sub">Escreva as frases em ${data().name.toLowerCase()} e veja o motivo de cada erro.</p></div><button class="small" data-act="free">Traduzir</button></section>
+      <section class="panel rival"><div><h2>Tradução livre</h2><p class="sub">Escreva as frases em ${data().name.toLowerCase()} e veja o motivo de cada erro.</p></div><button class="small" data-act="tab" data-v="free">Traduzir</button></section>
       <section class="panel rival"><div><h2>Pronúncia</h2><p class="sub">Sons difíceis: ouvir, distinguir e falar.</p></div><button class="small" data-act="tab" data-v="speak">Praticar</button></section>
       ${leagueCard()}${duelCard()}${friendCard()}
       <section class="panel stats"><div><b>${xp}</b><span>de ${state.goal} pontos hoje</span></div><div><b>${streak()}</b><span>${streak() === 1 ? "dia seguido" : "dias seguidos"}</span></div>
@@ -75,6 +76,11 @@ const VIEWS = {
     return `<h1>Escrita</h1><p class="note">${legend}</p>${data().scripts.map((s, si) => `<section><h2>${s.name}</h2><p class="sub">${s.note}</p>${s.groups.map((g, gi) => `
       <div class="group"><h3>${g.title}</h3><button class="small" data-act="drill" data-v="${si}-${gi}">Praticar</button></div>
       <div class="chars">${g.items.map((c) => `<button class="char ${srs[c.id] ? "known" : ""}" data-act="say" data-v="${esc(c.id)}"><b lang="${state.lang}">${c.w}</b><span>${esc(c.r)}</span>${c.ex ? `<small lang="ru">${esc(c.ex)}</small>` : ""}</button>`).join("")}</div>`).join("")}</section>`).join("")}`;
+  },
+  free() {
+    return `<h1>Tradução livre</h1><p class="sub">Você recebe ${FREE} frases em português e escreve cada uma em ${data().name.toLowerCase()}. Quando errar, vê a forma correta e o motivo.</p>
+      <button class="cta" data-act="free">Começar a traduzir</button>${picker(state.lang, false, "free")}
+      <p class="hint">Com “Tudo”, entram os temas a que você já chegou nas lições. Para outros, escolha o nível ou os tópicos. A correção compara com traduções conhecidas: se a sua for diferente e correta, você pode aceitá-la.</p>`;
   },
   speak() {
     const u = data().units[sp.unit], list = [...u.items, ...u.sents], it = list[sp.i], r = sp.res;
@@ -138,7 +144,7 @@ const ACTS = {
   saypair(v) { const [a, b] = v.split("-"); Voice.say(state.lang, data().sounds[a].pair[b][0]); },
   lesson(v) { lesson(...v.split("-").map(Number)); },
   duel() { startDuel(draw); },
-  free() { startFree(draw); },
+  free() { startSession({ plan: freePlan(state.lang, state[state.lang].free.units, FREE), kind: "free", closed: draw }); },
   sounds(v) { resetSpeak({ unit: sp.unit, i: sp.i }); startSession({ plan: soundPlan(state.lang, +v, hasVoice()), kind: "sound", doneKey: `p-${v}`, closed: draw }); },
   friend() { startOnline(draw); },
   review() { startSession({ plan: reviewPlan(dueItems(state.lang), hasVoice()), kind: "review", closed: draw }); },

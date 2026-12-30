@@ -1,8 +1,7 @@
 // Tela cheia de exercícios: lição, revisão ou treino de letras.
 import { DATA, esc, fillOk, grade, isDue, shuffle, state, typedOk } from "./core.js";
 import { Voice, sayItem } from "./voice.js";
-import { buildOk, freePlan } from "./exercises.js";
-import { FREE, picker } from "./scope.js";
+import { buildOk } from "./exercises.js";
 import { canRecognize, canRecord, recognize, startRecording, stopRecording } from "./speech.js";
 import { checkTranslation, heardReason, mistake, rich } from "./why.js";
 import { askButton, facts, gapSentence, grammarBody, icon, reading, sayQuestion } from "./ui.js";
@@ -19,14 +18,6 @@ export function startSession({ plan, kind, doneKey, closed }) {
   root.hidden = false;
   app.inert = true;
   enter();
-}
-
-// Tradução livre: antes de começar, a pessoa escolhe níveis e tópicos.
-export function startFree(closed) {
-  s = { setup: true, lang: state.lang };
-  onClose = closed;
-  root.hidden = false; app.inert = true;
-  draw();
 }
 
 function resetMic() {
@@ -174,13 +165,6 @@ function footer(e) {
 }
 
 function draw() {
-  if (s.setup) {
-    root.innerHTML = `<header><button class="iconbtn" data-act="quit" aria-label="Sair">${icon("close")}</button></header><main class="versus"><h2>Tradução livre</h2>
-      <p>Você recebe ${FREE} frases em português e escreve cada uma em ${DATA[s.lang].name.toLowerCase()}. Depois de conferir, vê o que mudou e por quê.</p>${picker(s.lang, false, "free")}
-      <p class="hint">Com “Tudo”, entram os temas a que você já chegou nas lições. A correção compara com traduções conhecidas: se a sua for diferente e correta, você pode aceitá-la.</p></main>
-      <footer><button class="cta" data-act="fstart">Começar</button></footer>`;
-    return;
-  }
   if (s.over) {
     root.innerHTML = `<div class="over"><p class="glyph word" lang="${s.lang}">${{ ja: "できた", ru: "Гото\u0301во", it: "Fatto!" }[s.lang]}</p><h2>Sessão concluída</h2>${promotion(s.up)}
       <dl><div><dt>Acertos</dt><dd>${s.right} de ${s.asked}</dd></div><div><dt>Pontos</dt><dd>+${s.xp}</dd></div></dl>
@@ -257,7 +241,6 @@ function check() {
 
 const ACTS = {
   quit: close, next, check, record, judge,
-  fstart() { startSession({ plan: freePlan(s.lang, state[s.lang].free.units, FREE), kind: "free", closed: onClose }); },
   bank() { s.typed = root.querySelector("[name=a]").value; s.bank = true; draw(); root.querySelector("[name=a]").focus(); },
   // A pessoa garante que a tradução dela vale: conta como acerto, e a frase não volta no fim.
   accept() {

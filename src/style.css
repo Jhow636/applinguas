@@ -217,4 +217,10 @@ small.tr { display: block; font-weight: 400; }
 .sound .pair { margin-top: 10px; }
 .sound summary { color: var(--accent); min-height: 44px; display: flex; align-items: center; }
 .ok { color: var(--ok); }
-nav button { min-width: 0; }
+nav button { min-width: 0; font-size: clamp(10px, 3vw, 12px); }
+main > .cta + .picker { margin-top: 22px; }
+.scroll { position: relative; }
+.say { padding: 0; display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; text-align: left; font: inherit; color: inherit; }
+.say svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+.say:active { opacity: .6; }
+th:has(.say), td:has(.say) { padding-block: 2px; }
