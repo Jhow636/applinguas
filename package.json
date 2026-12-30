@@ -1,0 +1,21 @@
+{
+  "name": "duas-linguas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node --no-warnings server/index.mjs",
+    "preview": "vite preview",
+    "test": "node --test",
+    "amostra": "node --no-warnings --env-file=.env scripts/gerar-audio.mjs --amostra",
+    "audio": "node --no-warnings --env-file=.env scripts/gerar-audio.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}
