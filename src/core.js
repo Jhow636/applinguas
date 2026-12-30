@@ -21,14 +21,14 @@ for (const lang of LANGS) {
       ITEMS[lang].set(it.id, it);
       return it;
     });
-    u.sents = u.sentences.map(([t, r, pt, gap, wrong, alt, hint, also]) => {
+    u.sents = u.sentences.map(([t, r, pt, gap, wrong, alt, hint, also, why]) => {
       const tokens = t.split("|");
       const mark = pt.replace(/\s*\([^)]*\)$/, "").slice(-1);
       const end = lang === "ja" ? "。" : "?!".includes(mark) ? mark : ".";
       const s = {
         type: "sent", lang, unit: ui, tokens, r, ans: pt, gap, wrong: wrong.split("|"),
         orders: [t, ...(alt || [])].map((x) => x.split("|").join(" ").toLowerCase()),
-        w: joinTokens(lang, tokens) + end, hint, also: also || [],
+        w: joinTokens(lang, tokens) + end, hint, also: also || [], why,
       };
       // No curso só de gramática, as próprias frases entram na revisão.
       if (d.grammarOnly) { s.id = `s:${s.w}`; ITEMS[lang].set(s.id, s); }
@@ -48,7 +48,7 @@ for (const lang of LANGS) {
 const STORE_KEY = "linguas-v1";
 const blank = () => ({
   lang: "ja", goal: 40, reading: true, sound: true, rate: 0.85, days: {}, name: "", friends: { wins: 0, losses: 0 },
-  ...Object.fromEntries(LANGS.map((l) => [l, { srs: {}, done: {}, duel: { level: 0, wins: 0, losses: 0, mem: [{}, {}, {}, {}, {}], form: [], units: [] } }])),
+  ...Object.fromEntries(LANGS.map((l) => [l, { srs: {}, done: {}, duel: { level: 0, wins: 0, losses: 0, mem: [{}, {}, {}, {}, {}], form: [], units: [] }, free: { units: [] } }])),
 });
 
 // Reconstrói o estado campo a campo: um backup editado ou corrompido não entra cru no app.
@@ -73,14 +73,15 @@ export function cleanState(raw) {
       const v = src.duel?.[k];
       if (Number.isInteger(v) && v >= 0 && v <= max) s[l].duel[k] = v;
     }
-    if (Array.isArray(src.duel?.units)) s[l].duel.units = [...new Set(src.duel.units.filter((i) => Number.isInteger(i) && i >= 0 && i < DATA[l].units.length))];
+    // units: tópicos escolhidos para o duelo e para a tradução livre.
+    for (const k of ["duel", "free"]) if (Array.isArray(src[k]?.units)) s[l][k].units = [...new Set(src[k].units.filter((i) => Number.isInteger(i) && i >= 0 && i < DATA[l].units.length))];
     // mem: quantas vezes cada adversário já errou cada item. form: suas últimas respostas em duelo, [acertou, segundos].
     s[l].duel.mem.forEach((m, i) => {
       for (const [id, n] of Object.entries(src.duel?.mem?.[i] || {})) if (ITEMS[l].has(id) && [1, 2, 3].includes(n)) m[id] = n;
     });
     if (Array.isArray(src.duel?.form)) s[l].duel.form = src.duel.form
       .filter((x) => Array.isArray(x) && [0, 1].includes(x[0]) && x[1] >= 0 && x[1] <= 60).slice(-30).map(([ok, t]) => [ok, t]);
-    for (const k of Object.keys(src.done || {})) if (/^\d+-\d$/.test(k)) s[l].done[k] = 1;
+    for (const k of Object.keys(src.done || {})) if (/^(\d+-\d|p-\d+)$/.test(k)) s[l].done[k] = 1;
   }
   return s;
 }

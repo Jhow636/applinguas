@@ -61,6 +61,33 @@ export function grammarPlan(lang, ui, voice, part = 0) {
   return ex;
 }
 
+// Tradução livre: sem escolha, entram os temas a que a pessoa já chegou, começando pelo que ela já viu.
+export function freePlan(lang, units, max) {
+  const reached = Math.max(0, ...Object.keys(state[lang].done).filter((k) => /^\d/.test(k)).map((k) => parseInt(k) + 1));
+  const list = shuffle(DATA[lang].units.filter((_, i) => (units.length ? units.includes(i) : i <= Math.max(1, reached))).flatMap((u) => u.sents));
+  return list.slice(0, max).map((it) => ({ t: "free", it, bank: scramble(it.tokens) }));
+}
+// Embaralha de verdade: nunca devolve a ordem certa nem a maiúscula que denuncia o começo.
+function scramble(tokens) {
+  const list = tokens.map((t, i) => (i ? t : t.toLowerCase())), right = list.join("|");
+  let out = shuffle(list);
+  while (out.join("|") === right && new Set(list).size > 1) out = shuffle(list);
+  return out;
+}
+
+// Pronúncia de um som: dica, como se lê, ouvir a diferença e falar.
+export function soundPlan(lang, i, voice) {
+  const s = DATA[lang].sounds[i], item = ([w, r, ans]) => ({ type: "word", lang, w, k: w, r, ans });
+  const words = (s.words || s.pair).map((w) => ({ it: item(w), wrong: w[3] })), ex = [{ t: "sound", sound: s }];
+  for (const { it, wrong } of shuffle(words)) if (wrong) ex.push({ t: "read", it, tip: s.tip, opts: shuffle([{ label: it.r, ok: true }, ...wrong.map((label) => ({ label, ok: false }))]) });
+  const ear = s.ear || [[s.pair[0][0], s.pair[1][0], s.pair[0][2], s.pair[1][2]]];
+  if (voice) for (const [a, b, pa, pb] of shuffle(ear)) {
+    const two = [item([a, "", pa]), item([b, "", pb])], hit = Math.random() < 0.5 ? 0 : 1;
+    ex.push({ t: "ear", it: two[hit], tip: s.tip, opts: two.map((x, k) => ({ label: `${x.w} · ${x.ans}`, ok: k === hit })) });
+  }
+  return [...ex, ...words.map(({ it }) => ({ t: "say", it, tip: s.tip }))];
+}
+
 export function reviewPlan(items, voice) {
   return shuffle(items.slice(0, 20)).map((it) => {
     if (it.type === "sent") return state[it.lang].srs[it.id]?.ivl >= 3 ? fill(it) : gap(it);

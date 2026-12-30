@@ -1,4 +1,4 @@
-// Filtro do duelo: de quais níveis e tópicos saem as perguntas. Lista vazia quer dizer todos.
+// Filtro do duelo e da tradução livre: de quais níveis e tópicos saem as perguntas. Lista vazia quer dizer todos.
 import { DATA, ITEMS, esc, save, state } from "./core.js";
 
 // O italiano tem níveis próprios. Japonês e russo são divididos pela ordem do curso.
@@ -32,23 +32,24 @@ export function scopeLabel(lang, units) {
 }
 
 const MAX = 10;
-export function picker(lang, open = false) {
-  const units = state[lang].duel.units, on = (list) => list.every((i) => units.includes(i));
+export const FREE = 8; // frases por sessão de tradução
+export function picker(lang, open = false, kind = "duel") {
+  const units = state[lang][kind].units, on = (list) => list.every((i) => units.includes(i));
   const chip = (v, label, pressed) => `<button type="button" class="chip" data-scope="${v}" aria-pressed="${pressed}">${label}</button>`;
-  return `<section class="picker" data-picker="${lang}"><h3>De onde saem as perguntas</h3>
+  return `<section class="picker" data-picker="${lang}" data-kind="${kind}"><h3>De onde saem as ${kind === "free" ? "frases" : "perguntas"}</h3>
     <div class="chips" role="group" aria-label="Níveis">${chip("all", "Tudo", !units.length)}${levels(lang).map((l, i) => chip(`L${i}`, l.name, on(l.units))).join("")}</div>
     <details ${open ? "open" : ""}><summary>Escolher tópicos</summary>${levels(lang).map((l) => `<h4>${l.name}</h4>${l.units.map((i) =>
       `<label class="topic"><input type="checkbox" data-scope="U${i}" ${units.includes(i) ? "checked" : ""}>${esc(DATA[lang].units[i].title)}</label>`).join("")}`).join("")}</details>
-    <p class="sub" role="status">${available(lang, units, MAX)} perguntas: ${esc(scopeLabel(lang, units))}.</p></section>`;
+    <p class="sub" role="status">${kind === "free" ? `${Math.min(FREE, DATA[lang].units.reduce((n, u, i) => n + (!units.length || units.includes(i) ? u.sents.length : 0), 0))} frases` : `${available(lang, units, MAX)} perguntas`}: ${esc(scopeLabel(lang, units))}.</p></section>`;
 }
 
 function change(el) {
-  const box = el.closest("[data-picker]"), lang = box.dataset.picker, v = el.dataset.scope, d = state[lang].duel;
+  const box = el.closest("[data-picker]"), lang = box.dataset.picker, v = el.dataset.scope, d = state[lang][box.dataset.kind];
   const list = v === "all" ? [] : v[0] === "L" ? levels(lang)[v.slice(1)].units : [+v.slice(1)];
   const off = list.every((i) => d.units.includes(i));
   d.units = v === "all" ? [] : cleanUnits(lang, off ? d.units.filter((i) => !list.includes(i)) : [...d.units, ...list]);
   save();
-  box.outerHTML = picker(lang, box.querySelector("details").open);
+  box.outerHTML = picker(lang, box.querySelector("details").open, box.dataset.kind);
   document.querySelector(`[data-picker] [data-scope="${v}"]`)?.focus({ preventScroll: true });
 }
 globalThis.document?.addEventListener("click", (ev) => { const b = ev.target.closest("button[data-scope]"); if (b) change(b); });

@@ -5,6 +5,7 @@ import { earn, promotion } from "./league.js";
 import { missed, studied } from "./duel-rules.js";
 import { askButton, facts, gapSentence, icon, reading } from "./ui.js";
 import { Voice, sayItem } from "./voice.js";
+import { mistake } from "./why.js";
 import { picker, scopeLabel } from "./scope.js";
 
 const root = document.getElementById("session"), app = document.getElementById("app");
@@ -149,7 +150,7 @@ const VIEWS = {
       <p class="sub turn"><span>Pergunta ${i + 1} de ${n}</span><span id="rivalsay">${esc(says)}</span></p>${status()}
       <div class="stage">${field === "gap" ? gapSentence(it, r) : toWord ? `<p class="mean lone">${esc(it.ans)}</p>` : `<p class="glyph word" lang="${o.lang}">${esc(it.w)}</p>${reading(it)}${askButton(it, true)}`}</div>
       <div class="opts">${opts.map((label, k) => `<button class="opt ${r ? (k === r.right ? "right" : k === r.me.pick ? "wrong" : "dim") : k === o.pick ? "sel" : ""}" data-act="opick" data-v="${k}" ${r || o.pick !== null ? "disabled" : ""} ${toWord ? `lang="${o.lang}"` : ""}>${esc(label)}${r && r.foe.pick === k ? `<span class="rpick" lang="pt-BR">${esc(o.foe)}</span>` : ""}</button>`).join("")}</div></main>
-      <footer>${r ? `<div class="feedback ${r.me.ok ? "right" : "wrong"}" role="status"><b>${r.me.ok ? (r.me.pts === 3 ? "Certo, e antes do amigo: +3" : "Certo: +2") : r.me.pick < 0 ? "O tempo acabou" : "Ainda não"}</b><p>${facts(it)}</p></div>` : ""}</footer>`;
+      <footer>${r ? `<div class="feedback ${r.me.ok ? "right" : "wrong"}" role="status"><b>${r.me.ok ? (r.me.pts === 3 ? "Certo, e antes do amigo: +3" : "Certo: +2") : r.me.pick < 0 ? "O tempo acabou" : "Ainda não"}</b>${r.me.ok ? `<p>${facts(it)}</p>` : mistake(it, { field, pick: opts[r.me.pick] }, facts(it))}</div>` : ""}</footer>`;
   },
   over: () => `<div class="over">${avatar(o.foe)}<h2>${o.end.win ? `Você venceu ${esc(o.foe)}` : o.end.tie ? "Empate" : `${esc(o.foe)} venceu desta vez`}</h2>${promotion(o.end.up)}${board()}
     <dl><div><dt>Acertos</dt><dd>${o.end.right} de ${o.end.n}</dd></div><div><dt>Pontos</dt><dd>+${o.end.xp}</dd></div></dl>

@@ -1,7 +1,10 @@
 // Tela cheia de exercícios: lição, revisão ou treino de letras.
 import { DATA, esc, fillOk, grade, isDue, shuffle, state, typedOk } from "./core.js";
 import { Voice, sayItem } from "./voice.js";
-import { buildOk } from "./exercises.js";
+import { buildOk, freePlan } from "./exercises.js";
+import { FREE, picker } from "./scope.js";
+import { canRecognize, canRecord, recognize, startRecording, stopRecording } from "./speech.js";
+import { checkTranslation, heardReason, mistake, rich } from "./why.js";
 import { askButton, facts, gapSentence, grammarBody, icon, reading, sayQuestion } from "./ui.js";
 import { chime } from "./chime.js";
 import { earn, promotion } from "./league.js";
@@ -18,7 +21,22 @@ export function startSession({ plan, kind, doneKey, closed }) {
   enter();
 }
 
+// Tradução livre: antes de começar, a pessoa escolhe níveis e tópicos.
+export function startFree(closed) {
+  s = { setup: true, lang: state.lang };
+  onClose = closed;
+  root.hidden = false; app.inert = true;
+  draw();
+}
+
+function resetMic() {
+  stopRecording();
+  if (s.mic?.url) URL.revokeObjectURL(s.mic.url);
+  s.mic = {};
+}
+
 function close() {
+  if (s.mic) resetMic();
   Voice.stop();
   root.hidden = true; root.innerHTML = ""; app.inert = false; s = null;
   onClose();
@@ -27,7 +45,7 @@ function close() {
 const cur = () => s.q[s.i];
 
 function enter() {
-  s.res = null; s.pick = null; s.built = []; s.typed = "";
+  s.res = null; s.pick = null; s.built = []; s.typed = ""; s.bank = false; resetMic();
   const e = cur();
   if (e?.t === "match") {
     const side = (f) => shuffle(e.items.map((it) => ({ id: it.id, label: it[f] })));
@@ -35,9 +53,9 @@ function enter() {
   }
   draw();
   root.scrollTop = 0;
-  if (e && (e.t === "intro" || e.t === "listen")) sayItem(e.it);
+  if (e && ["intro", "listen", "ear", "say"].includes(e.t)) sayItem(e.it);
   else if (e && (e.t === "gap" || e.t === "fill" || (e.t === "mc" && e.field === "ans" && e.it.type === "word"))) sayQuestion();
-  root.querySelector("input")?.focus();
+  root.querySelector("[name=a]")?.focus();
 }
 
 function next() {
@@ -46,11 +64,11 @@ function next() {
   if (s.i >= s.q.length) finish(); else enter();
 }
 
-function answer(ok, pick) {
+function answer(ok, pick, check) {
   const e = cur();
   if (s.res) return;
   chime(ok ? "right" : "wrong");
-  s.res = { ok }; s.pick = pick;
+  s.res = { ok, check }; s.pick = pick;
   const id = e.it?.id;
   s.asked++;
   if (ok) s.right++;
@@ -100,6 +118,24 @@ const VIEWS = {
   mc: (e) => e.field === "ans"
     ? `<h2>${e.it.type === "char" ? "Que som é este?" : "O que significa?"}</h2><div class="stage">${face(e.it)}${e.it.type === "word" ? askButton(e.it, true) : ""}</div>${optionList(e)}`
     : `<h2>${e.it.type === "char" ? "Qual é a letra?" : `Como se diz em ${DATA[e.it.lang].name.toLowerCase()}?`}</h2><div class="stage"><p class="mean lone">${esc(e.it.ans)}</p></div>${optionList(e, e.it.lang)}`,
+  free: (e) => `<h2>Traduza para o ${DATA[s.lang].name.toLowerCase()}</h2><p class="mean lone">${esc(e.it.ans)}</p>
+    <form data-form="type"><textarea name="a" rows="3" lang="${s.lang}" ${s.res ? "readonly" : ""} aria-label="Sua tradução" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false">${esc(s.typed)}</textarea>
+    ${s.lang === "it" ? "" : `<p class="hint">Vale usar letras latinas.</p>`}</form>
+    ${s.res ? "" : s.bank ? `<div class="tiles bank" lang="${s.lang}">${e.bank.map((t) => `<span class="tile">${esc(t)}</span>`).join("")}</div>` : `<button class="link" data-act="bank">Mostrar as palavras fora de ordem</button>`}`,
+  sound: (e) => `<h2>${esc(e.sound.title)}</h2><p class="body">${esc(e.sound.tip)}</p><ul class="examples">${e.sound.pair.map(([w, r, pt]) =>
+    `<li><div><b lang="${s.lang}">${esc(w)}</b><span>${esc(r)} · ${esc(pt)}</span></div>${Voice.can(s.lang) ? `<button class="play mini" data-act="word" data-v="${esc(w)}" aria-label="Ouvir: ${esc(w)}">${icon("sound")}</button>` : ""}</li>`).join("")}</ul><p class="hint">As maiúsculas mostram a sílaba forte. A leitura é aproximada: siga o áudio.</p>`,
+  read: (e) => `<h2>Como se lê?</h2><div class="stage"><p class="glyph word" lang="${s.lang}">${esc(e.it.w)}</p><p class="ex">${esc(e.it.ans)}</p></div>${optionList(e)}`,
+  ear: (e) => `<h2>Qual você ouviu?</h2><div class="stage">${play(true)}<button class="link" data-act="slow">Mais devagar</button></div>${optionList(e)}`,
+  say: (e) => {
+    const m = s.mic, r = m.res, level = r && !r.error ? (r.score >= 0.85 ? ["right", "Deu para entender bem"] : r.score >= 0.55 ? ["mid", "Quase"] : ["wrong", "Soou diferente"]) : null;
+    return `<h2>Fale em voz alta</h2><div class="stage"><p class="glyph word" lang="${s.lang}">${esc(e.it.w)}</p><p class="reading">${esc(e.it.r)}</p><p class="mean">${esc(e.it.ans)}</p></div>
+      ${Voice.can(s.lang) ? `<div class="row"><button data-act="say">${icon("sound")}Ouvir</button><button data-act="slow">Devagar</button></div>` : ""}
+      <div class="row">${canRecord ? `<button data-act="record" class="${m.rec ? "live" : ""}" ${m.busy ? "disabled" : ""}>${icon("mic")}${m.rec ? "Parar" : "Gravar"}</button>` : ""}${m.url ? `<button data-act="myvoice">${icon("play")}Minha voz</button>` : ""}
+      ${canRecognize ? `<button data-act="judge" class="${m.busy ? "live" : ""}" ${m.busy || m.rec ? "disabled" : ""}>${m.busy ? "Fale agora…" : "Avaliar"}</button>` : ""}</div>
+      ${!canRecord && !canRecognize ? `<p class="note">O microfone só funciona quando o app é aberto por um endereço https. Repita em voz alta e siga.</p>` : ""}
+      <div role="status">${r?.error ? `<p class="note">${esc(r.error)}</p>` : level ? `<div class="feedback ${level[0]}"><b>${level[1]}</b><p>Entendi: <span lang="${s.lang}">${esc(r.text)}</span></p>${level[0] === "right" ? "" : `<p>${esc(heardReason(e.it.w, r.text) || e.tip)}</p>`}</div>` : ""}</div>
+      ${canRecognize ? `<p class="hint">Avaliar envia o áudio ao serviço de voz do sistema. Ele mede se entendeu a palavra, não o sotaque.</p>` : ""}`;
+  },
   listen: (e) => `<h2>${e.it.type === "char" ? "Que letra você ouviu?" : "O que você ouviu?"}</h2>
     <div class="stage">${play(true)}<button class="link" data-act="slow">Mais devagar</button>${s.res ? face(e.it) : ""}</div>${optionList(e, e.it.type === "char" ? e.it.lang : "")}`,
   gap: (e) => `<h2>Complete a frase</h2><div class="stage">${gapSentence(e.it, s.res)}</div>${optionList(e, e.it.lang)}`,
@@ -123,17 +159,28 @@ const VIEWS = {
 function footer(e) {
   if (s.res) {
     const show = e.it.type === "char" ? esc(`${e.it.w} · ${e.it.ans}`) : facts(e.it);
-    return `<div class="feedback ${s.res.ok ? "right" : "wrong"}" role="status"><b>${s.res.ok ? "Certo" : "Ainda não"}</b><p>${show}</p>
+    const c = s.res.check, label = e.opts?.[s.pick]?.label, sent = ["free", "gap", "fill", "build"].includes(e.t);
+    const wrong = () => mistake(e.it, { field: e.t === "mc" ? e.field : e.t === "gap" || e.t === "fill" ? "gap" : e.it.type === "char" ? "w" : "ans", pick: label, typed: s.typed.trim(), built: e.t === "build" && s.built.map((i) => e.tiles[i]), check: c, tip: ["read", "ear"].includes(e.t) && e.tip },
+      sent ? `<span lang="${s.lang}">${esc(e.it.w)}</span><span class="tr">${e.it.r ? `${esc(e.it.r)} · ` : ""}${esc(e.it.ans)}</span>` : show);
+    return `<div class="feedback ${s.res.ok ? "right" : "wrong"}" role="status"><b>${s.res.ok ? "Certo" : "Ainda não"}</b>${s.res.ok ? `<p>${show}</p>${c?.notes.length ? c.notes.map((n) => `<p>${rich(s.lang, n)}</p>`).join("") : ""}` : wrong()}
+      ${c && !s.res.ok ? `<button class="link" data-act="accept">Minha tradução também está certa</button>` : ""}
       <button class="cta" data-act="next">Continuar</button></div>`;
   }
-  if (e.t === "intro" || e.t === "grammar") return `<button class="cta" data-act="next">Continuar</button>`;
+  if (["intro", "grammar", "sound", "say"].includes(e.t)) return `<button class="cta" data-act="next">Continuar</button>`;
   if (e.t === "build") return `<button class="cta" data-act="check" ${s.built.length === e.tiles.length ? "" : "disabled"}>Conferir</button>`;
-  if (e.t === "type" || e.t === "fill") return `<button class="cta" data-act="check">Conferir</button>`;
+  if (["type", "fill", "free"].includes(e.t)) return `<button class="cta" data-act="check">Conferir</button>`;
   if (e.t === "match" && s.m.ok.size === e.items.length) return `<button class="cta" data-act="next">Continuar</button>`;
   return "";
 }
 
 function draw() {
+  if (s.setup) {
+    root.innerHTML = `<header><button class="iconbtn" data-act="quit" aria-label="Sair">${icon("close")}</button></header><main class="versus"><h2>Tradução livre</h2>
+      <p>Você recebe ${FREE} frases em português e escreve cada uma em ${DATA[s.lang].name.toLowerCase()}. Depois de conferir, vê o que mudou e por quê.</p>${picker(s.lang, false, "free")}
+      <p class="hint">Com “Tudo”, entram os temas a que você já chegou nas lições. A correção compara com traduções conhecidas: se a sua for diferente e correta, você pode aceitá-la.</p></main>
+      <footer><button class="cta" data-act="fstart">Começar</button></footer>`;
+    return;
+  }
   if (s.over) {
     root.innerHTML = `<div class="over"><p class="glyph word" lang="${s.lang}">${{ ja: "できた", ru: "Гото\u0301во", it: "Fatto!" }[s.lang]}</p><h2>Sessão concluída</h2>${promotion(s.up)}
       <dl><div><dt>Acertos</dt><dd>${s.right} de ${s.asked}</dd></div><div><dt>Pontos</dt><dd>+${s.xp}</dd></div></dl>
@@ -146,6 +193,36 @@ function draw() {
   root.innerHTML = `<header><button class="iconbtn" data-act="quit" aria-label="Sair da sessão">${icon("close")}</button>
     <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="${s.total}" aria-valuenow="${s.done}"><i style="width:${(100 * s.done) / s.total}%"></i></div></header>
     <main>${VIEWS[e.t](e)}</main><footer>${footer(e)}</footer>`;
+}
+
+// Microfone nos exercícios de fala. A resposta que chega depois de avançar é ignorada.
+async function record() {
+  const m = s.mic;
+  if (m.rec) return stopRecording();
+  Voice.stop();
+  try {
+    m.rec = true; m.res = null;
+    await startRecording((url) => {
+      if (s?.mic !== m) return URL.revokeObjectURL(url);
+      if (m.url) URL.revokeObjectURL(m.url);
+      m.url = url; m.rec = false; draw();
+    });
+    if (s?.mic !== m) stopRecording();
+  } catch { m.rec = false; m.res = { error: "Não consegui usar o microfone. Verifique a permissão nos ajustes do aparelho." }; }
+  if (s?.mic === m) draw();
+}
+async function judge() {
+  const m = s.mic;
+  Voice.stop();
+  m.busy = true; m.res = null;
+  const wait = recognize(cur().it); // chamado ainda dentro do toque, como o iOS exige
+  draw();
+  const res = await wait;
+  if (s?.mic !== m) return;
+  m.busy = false; m.res = res;
+  if (!res.error && !m.counted) { s.asked++; m.counted = true; }
+  if (res.score >= 0.85 && !m.good) { s.right++; m.good = true; chime("right"); }
+  draw();
 }
 
 function pair(key) {
@@ -167,14 +244,31 @@ function check() {
   const e = cur();
   if (s.res) return;
   if (e.t === "build") answer(buildOk(e.it, s.built.map((i) => e.tiles[i])));
-  else if (e.t === "type" || e.t === "fill") {
+  else if (e.t === "free") {
+    s.typed = root.querySelector("[name=a]").value;
+    if (!s.typed.trim()) return;
+    const c = checkTranslation(e.it, s.typed);
+    answer(c.ok, undefined, c);
+  } else if (e.t === "type" || e.t === "fill") {
     s.typed = root.querySelector("input").value;
     if (s.typed.trim()) answer((e.t === "fill" ? fillOk : typedOk)(e.it, s.typed));
   }
 }
 
 const ACTS = {
-  quit: close, next, check,
+  quit: close, next, check, record, judge,
+  fstart() { startSession({ plan: freePlan(s.lang, state[s.lang].free.units, FREE), kind: "free", closed: onClose }); },
+  bank() { s.typed = root.querySelector("[name=a]").value; s.bank = true; draw(); root.querySelector("[name=a]").focus(); },
+  // A pessoa garante que a tradução dela vale: conta como acerto, e a frase não volta no fim.
+  accept() {
+    const id = cur().it.id;
+    s.res = { ok: true, check: { notes: [] } }; s.right++;
+    if (s.q.at(-1).it === cur().it && s.q.length - 1 > s.i) { s.q.pop(); s.total--; }
+    if (id && !(cur().retry > 0)) { s.missed.delete(id); s.seen.set(id, true); }
+    draw();
+  },
+  word: (v) => Voice.say(s.lang, v),
+  myvoice: () => new Audio(s.mic.url).play(),
   say: () => sayItem(cur().it),
   slow: () => sayItem(cur().it, true),
   opt: (v) => answer(cur().opts[v].ok, +v),
@@ -184,6 +278,7 @@ const ACTS = {
 };
 root.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-act]");
-  if (b && s) ACTS[b.dataset.act](b.dataset.v);
+  if (b && s) ACTS[b.dataset.act]?.(b.dataset.v);
 });
+root.addEventListener("keydown", (ev) => { if (s && ev.target.matches("textarea") && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); s.res ? next() : check(); } });
 root.addEventListener("submit", (ev) => { if (!s) return; ev.preventDefault(); s.res ? next() : check(); });

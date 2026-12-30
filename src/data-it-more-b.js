@@ -1,0 +1,398 @@
+// Aprofundamento dos temas de data-it-b.js (B1, B2 e C1), na mesma ordem. Formato: ver data-it-more-a.js.
+export default [
+  { // Sapere, conoscere, modais
+    more: [
+      ["Como escolher", "Se depois vem um verbo ou uma frase, é *sapere*: *so cucinare, so che arrivi, so dove abita*. Se vem uma pessoa, um lugar ou uma coisa que você já experimentou, é *conoscere*: *conosco Anna, conosco Venezia*."],
+      ["Sapere ou potere", "Habilidade aprendida é *sapere*: *so guidare*. Possibilidade ou permissão é *potere*: *oggi non posso guidare, ho bevuto*."],
+      ["Auxiliar dos modais", "Olhe o verbo que vem depois. *Lavorare* usa *avere*: *ho dovuto lavorare*. *Partire* usa *essere*: *sono dovuta partire*, com concordância. Com reflexivo, a posição do pronome decide: *mi sono dovuto alzare* ou *ho dovuto alzarmi*."],
+    ],
+    why: [
+      "Um restaurante é um lugar que se conhece: *conosco*. *So* pede um verbo ou uma informação.",
+      "Saber fazer algo é *sapere* + infinitivo: *so nuotare*. A forma de *io* é *so*.",
+      "O verbo principal é *partire*, que usa *essere*. O particípio *dovuta*, no feminino, confirma.",
+      "O verbo principal é *dormire*, que usa *avere*: *ho potuto dormire*.",
+      "Com *avere*, o particípio não concorda: *dovuto*, qualquer que seja o sujeito.",
+      "No passato prossimo, *ho saputo* significa “fiquei sabendo”. *Conosciuto* serve para pessoas e lugares.",
+    ],
+  },
+  { // Pronomes combinados
+    more: [
+      ["Passo a passo", "Ache a quem (*mi, ti, gli, le, ci, vi*) e depois o quê (*lo, la, li, le, ne*). Junte nessa ordem e troque o -i por -e: *mi + lo* vira *me lo*. Exemplo: *mi dai il libro?* vira *me lo dai?*"],
+      ["No passado", "O particípio concorda com *lo, la, li, le*: *la lettera? Te l'ho mandata*. *Le foto? Gliele ho mostrate*."],
+      ["Com reflexivos", "O pronome reflexivo também muda: *mi lavo le mani* vira *me le lavo*; *si mette la giacca* vira *se la mette*."],
+      ["Erro comum", "No Brasil, um dos pronomes quase sempre some: “eu te mando depois”. Em italiano, é preciso dizer o quê: *te lo mando dopo*."],
+    ],
+    why: [
+      "Antes de *lo*, *ti* vira *te*: *te lo*. O pronome da pessoa vem primeiro.",
+      "*Gli + lo* se escreve junto, com um e no meio: *glielo*.",
+      "Antes de *ne*, *mi* vira *me*: *me ne*. *Ne* retoma a quantidade, *due*.",
+      "Com infinitivo, os dois pronomes grudam: *dare + me + lo* vira *darmelo*.",
+      "Antes de *li*, *vi* vira *ve*: *ve li*.",
+      "*Le + lo* também vira *glielo*, e antes de *ho* perde o o: *gliel'ho*.",
+    ],
+  },
+  { // Relativos
+    more: [
+      ["Che ou cui", "Há preposição antes? Use *cui*. Não há? Use *che*. *Il film che ho visto*, mas *il film di cui parlo*. Em português “que” serve para os dois casos: “o filme de que falo”."],
+      ["Ache a preposição", "Ela vem do verbo. *Parlare di* gera *di cui*; *pensare a* gera *a cui*; *uscire con* gera *con cui*; *contare su* gera *su cui*. Para lugar, *dove* e *in cui* se equivalem: *la città dove vivo*."],
+      ["Não corte a preposição", "Na fala brasileira se diz “o filme que eu falei”. Em italiano a preposição é obrigatória: *il film di cui ho parlato*."],
+      ["Il quale", "*Il quale, la quale, i quali, le quali* podem substituir *che* e *cui* em textos formais e evitam dúvida sobre quem é quem."],
+    ],
+    why: [
+      "O relativo é o sujeito de *parla* e não há preposição: *che*.",
+      "“Morar com” pede *con*, e depois de preposição vai *cui*, nunca *che*.",
+      "*Parlare di* gera *di cui*. A preposição não pode sumir.",
+      "“Quem”, sem uma pessoa citada antes, é *chi*. *Che* precisaria de um antecedente.",
+      "“Cujos” é artigo + *cui*, e o artigo concorda com *libri*: *i cui*.",
+      "“O que” dentro da frase é *quello che*. *Cui* só vem depois de preposição ou artigo.",
+    ],
+  },
+  { // Trapassato prossimo
+    more: [
+      ["Linha do tempo", "São dois fatos no passado, e o trapassato marca o mais antigo: *quando sono arrivato* (depois), *lei era uscita* (antes)."],
+      ["Palavras que pedem", "*Già, appena, non ancora, mai, prima* e também *perché*, quando explica a causa anterior: *ero felice perché avevo vinto*."],
+      ["Em português", "Equivale ao nosso “tinha feito”. O auxiliar, porém, pode ser *essere*: “tinha saído” é *era uscito*, e não *aveva uscito*."],
+    ],
+    why: [
+      "*Partire* usa *essere*, então o auxiliar no imperfetto é *era*.",
+      "*Vedere* usa *avere*: *avevo visto*. *Avessi* seria congiuntivo, e aqui se conta um fato.",
+      "*Mangiare* usa *avere*, e “tínhamos” pede *avevamo*.",
+      "*Perdere il treno* tem objeto direto, então *avere*: *aveva perso*.",
+      "*Uscire* usa *essere*, e o particípio *uscita* concorda com *Anna*.",
+      "*Dormire* usa *avere*: *avevo dormito*, mesmo sem objeto.",
+    ],
+  },
+  { // Condicional passado
+    more: [
+      ["O que não aconteceu", "*Avrei comprato la casa, ma costava troppo* (teria comprado). Serve para arrependimento, desejo não realizado e crítica: *avresti potuto dirmelo*."],
+      ["Futuro visto do passado", "É aqui que o português engana. “Ele disse que viria” é *ha detto che sarebbe venuto*, com condicional passado, e não *verrebbe*. Isso vale mesmo que a pessoa tenha vindo."],
+      ["Notícia não confirmada", "Jornais usam para se proteger: *l'uomo avrebbe rubato un'auto* (o homem teria roubado um carro)."],
+    ],
+    why: [
+      "*Venire* usa *essere*: *sarei venuto*. *Sarò* seria futuro.",
+      "O verbo principal, *dire*, usa *avere*: *avresti dovuto dirmelo*.",
+      "É um futuro visto do passado, e *venire* usa *essere*: *sarebbe venuto*.",
+      "*Preferire* usa *avere*: *avremmo preferito*. *Avessimo* é congiuntivo e pediria *se*.",
+      "Futuro visto do passado com *chiamare*, que usa *avere*: *avrebbe chiamato*.",
+      "*Dimettersi* é reflexivo e usa *essere*: *si sarebbe dimesso*.",
+    ],
+  },
+  { // Si
+    more: [
+      ["Dois usos parecidos", "Sem objeto, é impessoal e fica no singular: *si dorme bene*. Com objeto, é passivante e concorda com ele: *si vende una casa, si vendono case*."],
+      ["Passado", "Usa sempre *essere*: *si è mangiato bene*. Com verbos que já usam *essere*, o particípio vai para o plural: *si è partiti presto*."],
+      ["Alternativas", "*Uno*, *la gente* e *tu* também generalizam: *se uno vuole, può*. Na Toscana e na fala, *noi si va* equivale a *noi andiamo*."],
+      ["Erro comum", "Placas brasileiras trazem “vende-se casas”. Em italiano, a concordância no plural é obrigatória: *si vendono case*."],
+    ],
+    why: [
+      "“Se come”, em geral, é *si mangia*. *Ci* e *se* não têm esse uso.",
+      "O verbo concorda com *due lingue*, plural: *si parlano*.",
+      "Com infinitivo e sem objeto plural, fica no singular: *si può*.",
+      "*Riposarsi* já tem *si*. Dois *si* seguidos viram *ci si*.",
+      "Depois de *si è*, o adjetivo vai para o plural: *stanchi*, mesmo que o sentido seja “a gente”.",
+      "*Appartamenti* é plural, então o verbo também: *si vendono*.",
+    ],
+  },
+  { // Congiuntivo presente
+    more: [
+      ["O que o pede", "Opinião (*penso, credo, mi sembra che*), sentimento (*sono felice, ho paura che*), vontade (*voglio, preferisco che*), dúvida (*non sono sicuro, dubito che*) e expressões impessoais (*è possibile, è meglio, bisogna, basta che*)."],
+      ["Como montar", "Troque a vogal: -are fica com i (*parli*); -ere e -ire ficam com a (*prenda, dorma*). *Noi* é igual ao indicativo, e *voi* termina em -iate."],
+      ["Irregulares", "Parta de *io* no presente: *vengo, venga*; *faccio, faccia*; *posso, possa*; *esco, esca*; *dico, dica*. Decore à parte: *sia, abbia, stia, dia, sappia*."],
+      ["Sujeitos diferentes", "Só há congiuntivo quando os sujeitos são diferentes. Se é a mesma pessoa, use *di* + infinitivo: *penso di avere ragione*, e não *penso che io abbia ragione*."],
+    ],
+    why: [
+      "*Penso che* expressa opinião e pede congiuntivo: *sia*. Em português usamos indicativo, “está”.",
+      "*Spero che* pede congiuntivo. Com *tu*, *abbia*; *abbiate* é de *voi*.",
+      "*Voglio che* pede congiuntivo. Com *voi*, *veniate*; *vengano* é de *loro*.",
+      "*È importante che* pede congiuntivo. *Studiare* com *loro* faz *studino*, com um i só.",
+      "*Credo che* pede congiuntivo. Verbos em -are fazem -i: *parli*.",
+      "*Bisogna che* pede congiuntivo. *Andare* faz *vada*, a partir de *vado*.",
+    ],
+  },
+  { // Congiuntivo ou indicativo
+    more: [
+      ["Certeza ou não", "O indicativo afirma um fato; o congiuntivo mostra o fato filtrado por alguém. *So che è vero*, mas *non so se sia vero*. A negação de uma certeza costuma levar ao congiuntivo: *non dico che sia facile*."],
+      ["Conjunções que pedem congiuntivo", "*Benché, sebbene, nonostante* (embora); *affinché, perché* (para que); *purché, a condizione che* (contanto que); *prima che* (antes que); *senza che* (sem que); *a meno che* (a menos que)."],
+      ["Perché tem dois modos", "Com indicativo, é “porque”: *parlo piano perché dormono*. Com congiuntivo, é “para que”: *parlo piano perché dormano*."],
+      ["Prima che ou prima di", "Sujeitos diferentes: *esco prima che arrivi Luca*. Mesmo sujeito: *mangio prima di uscire*. *Dopo che* e *anche se* pedem indicativo: *anche se piove, esco*."],
+    ],
+    why: [
+      "*Benché* sempre pede congiuntivo: *piova*.",
+      "“Para que” é *affinché*, com congiuntivo. *Benché* seria “embora”.",
+      "*Prima che* pede congiuntivo: *arrivi*.",
+      "*So che* afirma uma certeza, então indicativo: *è*.",
+      "*Secondo me* pede indicativo, mesmo dando opinião: *ha*.",
+      "Depois de um superlativo, a relativa pede congiuntivo: *che io abbia letto*. *Leggere* usa *avere*.",
+    ],
+  },
+  { // Congiuntivo passado
+    more: [
+      ["Quando usar", "A opinião é de agora, mas o fato já passou: *penso* (hoje) *che sia partito* (ontem). Se os dois são de agora, use o congiuntivo presente: *penso che parta*."],
+      ["Comparação com o português", "“Acho que ele saiu” usa indicativo. Em italiano, *credo che sia uscito*, literalmente “creio que tenha saído”."],
+      ["Mesmo sujeito", "De novo, *di* + infinitivo, agora composto: *credo di aver capito* (acho que entendi), *penso di essere arrivato tardi*."],
+    ],
+    why: [
+      "*Partire* usa *essere*, e o sujeito é plural: *siano partiti*.",
+      "*Dimenticare* usa *avere*, e “ele” pede *abbia*.",
+      "*Venire* usa *essere*. Com *tu*, *sia venuto*.",
+      "*Rispondere* usa *avere*, e “eles” pede *abbiano*.",
+      "*Fare* usa *avere*, e *dubito che* pede congiuntivo: *l'abbia fatto*. *L'ha* é indicativo.",
+      "*Divertirsi* é reflexivo e usa *essere*. Com *voi*: *vi siate divertiti*.",
+    ],
+  },
+  { // Infinitivo di, a, che
+    more: [
+      ["Verbos com a", "Começo, esforço e movimento: *cominciare a, continuare a, provare a, riuscire a, imparare a, aiutare a, andare a, mettersi a*."],
+      ["Verbos com di", "Fim, decisão, pensamento e fala: *finire di, smettere di, decidere di, cercare di, pensare di, sperare di, credere di, dire di, ricordarsi di, dimenticare di*."],
+      ["Sem preposição", "Modais e preferências: *volere, potere, dovere, sapere, preferire, amare* + infinitivo direto. O mesmo vale depois de *è* + adjetivo: *è difficile capire*."],
+      ["Prima di e dopo", "*Prima di* + infinitivo simples: *prima di uscire*. *Dopo* + infinitivo composto: *dopo aver mangiato, dopo essere uscito*. O auxiliar costuma perder o e final."],
+    ],
+    why: [
+      "O sujeito é o mesmo, e *pensare* pede *di* antes do infinitivo.",
+      "*Cominciare* pede *a* antes do infinitivo.",
+      "*Smettere* pede *di*, como o nosso “parar de”.",
+      "*Provare*, no sentido de tentar, pede *a*.",
+      "Depois de *dopo*, vem o infinitivo composto. *Mangiare* usa *avere*: *aver mangiato*.",
+      "*Riuscire* pede *a*: *riesco a dormire*. Em português “conseguir” não pede preposição.",
+    ],
+  },
+  { // Congiuntivo imperf. e trapassato
+    more: [
+      ["Como montar", "Pegue a forma de *io* no imperfetto, tire -vo e ponha -ssi, -ssi, -sse, -ssimo, -ste, -ssero: *parlavo, parlassi*; *facevo, facessi*; *dicevo, dicessi*. Fogem disso *fossi, stessi* e *dessi*."],
+      ["Quando usar o imperfetto", "Principal no passado (*pensavo che fosse*), no condicional (*vorrei che fosse*), depois de *come se* e de *magari*. Também em hipóteses com *se*."],
+      ["Imperfetto ou trapassato", "Mesmo momento: *credevo che dormisse* (eu achava que ele dormia). Momento anterior: *credevo che avesse dormito* (que ele tinha dormido)."],
+      ["Erro comum", "Usar o congiuntivo presente depois de *vorrei che*. O correto é *vorrei che tu venissi*, como o nosso “eu queria que você viesse”."],
+    ],
+    why: [
+      "*Pensavo* está no passado e pede congiuntivo imperfetto. *Essere* com *tu* faz *fossi*.",
+      "*Vorrei che* pede congiuntivo imperfetto: *venissi*. *Venga* serviria com *voglio che*.",
+      "*Magari*, com ideia de “quem dera”, pede congiuntivo imperfetto: *avessi*.",
+      "*Partire* usa *essere*, e a principal está no passado: *fosse partito*.",
+      "*Speravo che* pede imperfetto. *Fare* usa a raiz antiga: *facesse*.",
+      "*Come se* sempre pede congiuntivo imperfetto ou trapassato: *sapesse*.",
+    ],
+  },
+  { // Hipóteses
+    more: [
+      ["Como escolher o tipo", "É provável ou habitual? Real: *se ho tempo, vengo*. É imaginário, mas possível? *Se avessi tempo, verrei*. Já passou e não aconteceu? *Se avessi avuto tempo, sarei venuto*."],
+      ["Hipótese mista", "A condição está no passado, e o efeito, no presente: *se avessi studiato medicina, ora sarei medico*. O contrário também existe: *se fossi più attento, non avresti sbagliato*."],
+      ["Outras formas do tipo real", "Aceita futuro nas duas partes, *se pioverà, resterò a casa*, e imperativo na segunda: *se vedi Anna, salutala*."],
+      ["Erro comum", "*Se avrei* está errado. A regra para decorar: depois do *se* da hipótese, *-ssi*; na outra parte, *-rei*. Só há condicional depois de *se* em pergunta indireta: *non so se verrebbe*."],
+    ],
+    why: [
+      "É uma condição real, então indicativo: *se piove*.",
+      "É uma hipótese possível: depois de *se* vai congiuntivo imperfetto, *avessi*. *Avrei* fica na outra parte.",
+      "A consequência da hipótese vai para o condicional: *comprerei*.",
+      "Consequência irreal no passado: condicional passado. *Superare* usa *avere*: *avrei superato*.",
+      "*Partire* usa *essere*, e depois de *se* vai congiuntivo: *se fossi partito*.",
+      "“Se eu fosse você” é *se fossi in te*, com congiuntivo depois de *se*.",
+    ],
+  },
+  { // Passato remoto
+    more: [
+      ["Onde aparece", "Em romances, contos, biografias e livros de história. No sul e na Toscana, também na conversa. No norte, a fala usa quase só o passato prossimo. Para falar, você pode ficar com ele; para ler, precisa reconhecer o remoto."],
+      ["O padrão 1, 3, 3", "Nos irregulares, mudam só *io*, *lui* e *loro*: *presi, prese, presero*; *scrissi, scrisse, scrissero*; *venni, venne, vennero*; *ebbi, ebbe, ebbero*. As outras seguem o infinitivo: *prendesti, prendemmo, prendeste*."],
+      ["Com o imperfetto", "O remoto narra as ações e o imperfetto pinta o cenário: *pioveva quando il re entrò*."],
+      ["Erro comum", "Confundir *andammo* (passato remoto) com *andiamo* (presente) e *finì* com *finii*. O acento e a consoante dupla mudam a pessoa."],
+    ],
+    why: [
+      "*Nascere* é irregular: *nacque* na terceira pessoa.",
+      "Com *io*, a forma é *vidi*. *Vide* é de *lui* ou *lei*.",
+      "Verbos em -ire fazem *loro* em -irono: *costruirono*. *Costruì* é singular.",
+      "*Dire* na terceira pessoa faz *disse*. *Dissi* é de *io*.",
+      "*Prendere* é irregular: *presero* com *loro*. *Prese* é singular.",
+      "Com *noi*, a terminação é -ammo, com dois m: *andammo*. *Andassimo* é congiuntivo.",
+    ],
+  },
+  { // Passiva
+    more: [
+      ["Como transformar", "O objeto vira sujeito, *essere* assume o tempo do verbo original e o particípio concorda: *Anna scrive la lettera* vira *la lettera è scritta da Anna*. No passado: *Anna ha scritto*, *è stata scritta*."],
+      ["Venire ou essere", "*La porta è chiusa* pode ser estado (está fechada) ou ação. *La porta viene chiusa* só pode ser ação (é fechada por alguém). *Venire* não funciona nos tempos compostos."],
+      ["Andare", "Em tempos simples, indica regra ou necessidade: *la carne va mangiata calda* (deve ser comida quente)."],
+      ["Alternativa comum", "Sem dizer quem fez, a fala prefere *si* ou a terceira pessoa do plural: *si parla italiano*, *hanno rubato la bici*."],
+    ],
+    why: [
+      "A passiva usa *essere*, que no passato prossimo é *è stato*. *Romanzo* é masculino.",
+      "*Venire* substitui *essere* e concorda com *le lettere*, plural: *vengono*.",
+      "Obrigação com particípio é *andare*: *va finito*. *Deve* pediria *essere finito*.",
+      "Quem faz a ação vem com *da*: *da tutti*. *Per* indicaria finalidade.",
+      "Passiva no futuro: *sarà costruito*. O auxiliar é *essere*, não *avere*.",
+      "*I ladri* é plural: *sono stati arrestati*. As duas formas concordam.",
+    ],
+  },
+  { // Concordância dos tempos
+    more: [
+      ["Pergunte duas coisas", "Primeira: a principal está no presente ou no passado? Segunda: o outro fato é anterior, simultâneo ou posterior? As duas respostas dão o tempo."],
+      ["Principal no presente", "Antes: *credo che sia arrivato*. Junto: *credo che arrivi*. Depois: *credo che arriverà*."],
+      ["Principal no passado", "Antes: *credevo che fosse arrivato*. Junto: *credevo che arrivasse*. Depois: *credevo che sarebbe arrivato*."],
+      ["Com certeza, muda só o modo", "Com *so* e *sapevo*, a lógica é a mesma, no indicativo: *sapevo che era partito, che partiva, che sarebbe partito*."],
+    ],
+    why: [
+      "É um estado em andamento no passado (*ieri*), dentro de uma opinião: congiuntivo imperfetto, *fosse*.",
+      "Principal no passado e fato simultâneo: congiuntivo imperfetto, *fosse*.",
+      "Futuro visto do passado, e *arrivare* usa *essere*: *saresti arrivato*.",
+      "*Vorrei che* pede congiuntivo imperfetto: *ascoltassi*.",
+      "*Temo che* é presente, o fato é anterior e *succedere* usa *essere*: *sia successo*.",
+      "*Volevo che* pede congiuntivo imperfetto. Com *loro*: *restassero*.",
+    ],
+  },
+  { // Discurso indireto
+    more: [
+      ["Se a introdução está no presente", "Os tempos não mudam, só as pessoas: “ho fame” vira *dice che ha fame*."],
+      ["Tabela mental", "Com introdução no passado: presente vira imperfetto; passato prossimo vira trapassato; futuro vira condicional passado; imperativo vira *di* + infinitivo. Imperfetto e condicional passado não mudam."],
+      ["Palavras que mudam", "*Qui* vira *lì*; *questo* vira *quello*; *adesso* vira *allora*; *la settimana prossima* vira *la settimana dopo*; *fa* vira *prima*; *venire* costuma virar *andare*."],
+      ["Perguntas", "De sim ou não: *se*. As outras mantêm a palavra: *mi ha chiesto dove abitavo*. Em registro cuidado, cabe o congiuntivo: *mi chiese dove abitassi*."],
+    ],
+    why: [
+      "A introdução *dice* está no presente, então o tempo não muda: *è*.",
+      "A introdução está no passado, então o presente recua para o imperfetto: *era*.",
+      "O futuro vira condicional passado, e *tornare* usa *essere*: *sarebbe tornato*.",
+      "Pergunta de sim ou não usa *se*. *Che* introduz afirmações.",
+      "Uma ordem vira *di* + infinitivo: *di aspettare*.",
+      "Contado do passado, *domani* vira *il giorno dopo*.",
+    ],
+  },
+  { // Gerúndio, particípio, infinitivo
+    more: [
+      ["Gerúndio", "O sujeito precisa ser o mesmo da principal: *uscendo, ho visto Anna* quer dizer que eu saía. Para dizer que ela saía, use *ho visto Anna che usciva*. O português “vi a Anna saindo” não se traduz com gerúndio."],
+      ["Gerúndio composto", "Marca algo anterior, em geral a causa: *avendo perso le chiavi, ho dormito da Luca*. Com *essere*, concorda: *essendo arrivata tardi, Anna non ha cenato*."],
+      ["Particípio absoluto", "Resume “depois que”: *finito il lavoro, siamo usciti*. Com verbo de objeto direto, concorda com o objeto; com verbo de *essere*, com o sujeito."],
+      ["Infinitivo como nome", "É masculino e pode levar artigo: *il mangiare troppo fa male*. Depois de preposição, o italiano usa infinitivo, nunca gerúndio: *senza parlare*."],
+    ],
+    why: [
+      "Duas ações simultâneas com o mesmo sujeito: gerúndio simples, *camminando*.",
+      "A ação é anterior, e *finire il lavoro* tem objeto direto: *avendo finito*.",
+      "O particípio concorda com *la cena*, feminino singular: *finita*.",
+      "O infinitivo funciona como sujeito, igual ao português: *fumare fa male*.",
+      "“Mesmo” + gerúndio é *pur*: *pur essendo*. *Benché* pediria congiuntivo.",
+      "*Arrivare* usa *essere*, então o particípio concorda com o sujeito, *Anna*: *arrivata*.",
+    ],
+  },
+  { // Fare, lasciare
+    more: [
+      ["Fare + infinito", "Indica que outra pessoa executa: *faccio tagliare i capelli* (corto o cabelo no salão). Quem executa vem com *a* ou *da*: *faccio riparare l'auto dal meccanico*. O pronome vem antes de *fare*: *la faccio riparare*."],
+      ["Lasciare", "*Lascia stare* (deixa pra lá), *lasciami in pace*, *non lasciar cadere il bicchiere*. Também existe *lasciare che* + congiuntivo: *lascia che parli*."],
+      ["Verbos com pronome fixo", "Conjugue o verbo e a primeira parte; a segunda não muda. *Andarsene*: *me ne vado, te ne vai, se ne va*. *Farcela*: *ce la faccio, ce la fai*. No passado: *ce l'ho fatta*, sempre no feminino; *me ne sono andato*."],
+      ["Outros úteis", "*Avercela con qualcuno* (estar bravo com alguém), *smetterla* (parar com isso), *sbrigarsela* (resolver sozinho), *sentirsela* (ter ânimo ou coragem): *non me la sento*."],
+    ],
+    why: [
+      "Depois de *fare* vem o infinitivo direto, sem preposição: *ho fatto riparare*.",
+      "“Fazer rir” é *fare ridere*: *mi fai ridere*.",
+      "Depois de *lasciare* vem o infinitivo sem preposição: *lasciami parlare*.",
+      "O verbo é *farcela*, com partes fixas: *ce la faccio*.",
+      "O verbo é *andarsene*. Com *io*, *me ne vado*: *mi* vira *me* antes de *ne*.",
+      "O verbo é *cavarsela*. Com *lui*, *se la cava*: *si* vira *se* antes de *la*.",
+    ],
+  },
+  { // Condições além do se
+    more: [
+      ["Grau de formalidade", "*Se* serve em qualquer situação. *Qualora* e *ove* são de contratos e avisos. *Nel caso (in) che* e *nell'eventualità che* são neutras. *Basta che* e *sempre che* são comuns na fala."],
+      ["Qual tempo usar", "Com *purché, a patto che, a meno che*: congiuntivo presente se a principal é presente, imperfetto se é passado ou condicional. *Qualora* costuma vir com congiuntivo imperfetto."],
+      ["O non de a meno che", "Em *a meno che non piova*, o *non* não nega: é o chamado *non* pleonástico. Aparece também em *finché non arrivi* (até você chegar) e *poco è mancato che non cadessi* (por pouco não caí)."],
+      ["Finché e finché non", "*Finché* é “enquanto”: *finché c'è vita, c'è speranza*. *Finché non* é “até que”: *aspetto finché non torna*."],
+    ],
+    why: [
+      "*Qualora* pede congiuntivo, normalmente imperfetto: *avesse*. Condicional depois dele é erro.",
+      "*A patto che* pede congiuntivo, e a principal está no presente: *torni*.",
+      "Na fala informal, os dois lados vão para o imperfetto: *se lo sapevo, non venivo*.",
+      "*Ammesso che* pede congiuntivo: *sia*.",
+      "*A meno che non* pede congiuntivo: *piova*. O *non* não nega.",
+      "Sem o *se*, a hipótese começa pelo congiuntivo: *avessi saputo*. *Avrei* seria a consequência.",
+    ],
+  },
+  { // Congiuntivo avançado
+    more: [
+      ["Relativas: existe ou não", "*Cerco un medico che parla russo*: conheço esse médico. *Cerco un medico che parli russo*: qualquer um que tenha essa qualidade. O modo muda o sentido."],
+      ["Depois de negação e unicidade", "*Non c'è nessuno che lo sappia*, *è l'unico che capisca*, *il primo che abbia detto sì*."],
+      ["Em frase independente", "Dúvida: *che sia malato?* Desejo: *che Dio ti aiuti!, potessi venire!* Ordem a terceiros: *che entri pure*."],
+      ["Indefinidos", "*Chiunque* (quem quer que), *qualunque cosa* (o que quer que), *dovunque* (onde quer que), *comunque* (como quer que). Mas *comunque* sozinho é “de qualquer forma” e pede indicativo."],
+    ],
+    why: [
+      "Não se sabe se essa pessoa existe, então congiuntivo: *che parli*.",
+      "*Chiunque* pede congiuntivo: *venga*.",
+      "Dúvida em frase independente com *che* pede congiuntivo: *che abbia perso*.",
+      "*Dovunque* pede congiuntivo: *vada*.",
+      "Quando a frase com *che* vem no início, o verbo vai para o congiuntivo: *sia*.",
+      "*Non è che* pede congiuntivo: *non voglia*. Já o motivo verdadeiro fica no indicativo: *non posso*.",
+    ],
+  },
+  { // Deslocamento
+    more: [
+      ["Para a esquerda", "O assunto vem primeiro e o pronome o retoma: *la macchina la prendo io*. Com objeto direto, o pronome é obrigatório, e o particípio concorda: *le chiavi le ho perse*."],
+      ["Para a direita", "O pronome anuncia, e o assunto vem no fim: *l'hai visto, il film?* Soa como quem relembra o tema."],
+      ["Frase cindida", "*Essere* + foco + *che*: *è domani che parto*. Com sujeito, também *a* + infinitivo: *sei stato tu a rompere il vaso*. O verbo *essere* concorda: *sono io, siete voi*."],
+      ["C'è... che", "Muito comum na conversa: *c'è Marco che ti cerca* (o Marco está te procurando)."],
+    ],
+    why: [
+      "*Il caffè* foi para o início e é masculino singular, então é retomado por *lo*.",
+      "*Di Marco* é retomado por *ne*, porque *parlare* pede *di*.",
+      "A frase cindida é *è... che*. *Chi* não retoma um nome já dito.",
+      "Quando o foco é o sujeito, a cindida aceita *a* + infinitivo: *a dirmelo*.",
+      "*A Roma* é lugar, retomado por *ci*.",
+      "*Lo* anuncia a frase que vem depois: *che hai ragione*. É sempre masculino.",
+    ],
+  },
+  { // Conectores
+    more: [
+      ["Causa", "*Perché* no meio da frase; *poiché, siccome, dato che, visto che* no início. *Siccome piove, resto* é natural; *perché piove, resto* soa estranho."],
+      ["Contraste", "*Ma, però* na fala; *tuttavia, ciononostante* na escrita; *mentre, invece* para opor duas coisas: *io lavoro, lui invece dorme*. *Eppure* mostra surpresa."],
+      ["Piuttosto che", "Na norma, significa “em vez de”: *preferisco leggere piuttosto che uscire*. O uso como “ou”, comum em Milão, é criticado: evite na escrita."],
+      ["Organizar o texto", "*Innanzitutto* (antes de tudo), *inoltre* (além disso), *infatti* (de fato), *cioè* (isto é), *insomma* (enfim), *in conclusione*. Cuidado: *infatti* confirma o que foi dito; para “na verdade”, use *in realtà*."],
+    ],
+    why: [
+      "Há contraste entre “tarde” e “ficou”: *tuttavia*. *Poiché* indicaria causa.",
+      "A causa vem no início da frase: *poiché*. *Benché* seria “embora”.",
+      "*Non solo* pede o par *ma anche*.",
+      "“Em vez de” é *anziché*, com infinitivo. *Affinché* é “para que”.",
+      "A rua molhada é consequência: *quindi*. *Benché* indicaria concessão.",
+      "*Per quanto*, no sentido de “por mais que”, pede congiuntivo: *si sforzi*.",
+    ],
+  },
+  { // Trapassato remoto
+    more: [
+      ["Três condições ao mesmo tempo", "Só use o trapassato remoto se houver conjunção de tempo, se a principal estiver no passato remoto e se a ação estiver concluída. Fora disso, use trapassato prossimo."],
+      ["Na fala", "Quase ninguém usa. Diga *dopo aver finito, è uscito* ou *appena ha finito, è uscito*."],
+      ["Futuro anteriore", "Duas funções. Ordem no futuro: *quando avrai finito, chiamami*. Suposição sobre o passado: *avrà perso il treno* (deve ter perdido o trem). O mesmo vale para o presente, com futuro simples: *sarà a casa*."],
+    ],
+    why: [
+      "A principal está no passato remoto, e *finire* aqui usa *avere*: *ebbe finito*.",
+      "*Arrivare* usa *essere*: *fu arrivato*. *Fosse* seria congiuntivo.",
+      "Ação que termina antes de outra futura, e *finire* usa *avere*: *avrò finito*.",
+      "Suposição sobre o passado. *Uscire* usa *essere*, e o sujeito é singular: *sarà uscito*.",
+      "*Partire* usa *essere*, e “eles” pede *furono*.",
+      "*Leggere* usa *avere*. Com *io*, no passato remoto: *ebbi letto*.",
+    ],
+  },
+  { // Formação de palavras
+    more: [
+      ["Tamanho e tom", "-ino e -etto diminuem com carinho: *gattino, libretto*. -one aumenta: *librone*. -accio piora: *tempaccio*. -uccio pode ser carinhoso ou depreciativo: *casuccia*. -astro indica algo malfeito: *poetastro*."],
+      ["Palavras que parecem diminutivo", "*Rubinetto* (torneira), *bottone* (botão), *mattone* (tijolo) e *burrone* (barranco) não são tamanhos. Aprenda-as como palavras próprias."],
+      ["Prefixos", "*In-* nega e se adapta: *impossibile, illegale, irregolare*. *S-* também: *fortunato, sfortunato*; *comodo, scomodo*. *Ri-* repete: *rifare*. *Stra-* exagera: *strapieno*. *Neo-* é “recém”: *neolaureato*."],
+      ["Palavras compostas", "O plural varia: *l'aspirapolvere, gli aspirapolvere*; *il capolavoro, i capolavori*; *la cassaforte, le casseforti*. Na dúvida, consulte o dicionário."],
+    ],
+    why: [
+      "Diminutivo de *casa*: *casetta*. *Casona* seria grande, e *casaccia*, ruim.",
+      "-accia dá sentido negativo: *giornataccia* é um dia ruim.",
+      "-one indica tamanho grande: *ragazzone*. -ino e -etto diminuem.",
+      "“Palavrão” é *parolaccia*, com o sufixo negativo -accia.",
+      "“Que se pode beber” é *potabile*, com -abile.",
+      "De *comprendere* vem *comprensibile*, com a raiz *comprens-*.",
+    ],
+  },
+  { // Registro formal
+    more: [
+      ["Lei com concordância", "*Lei* pede verbo na terceira pessoa: *Lei è molto gentile*. O adjetivo segue o sexo real da pessoa: *Lei è stanco, signore?* O pronome direto *La* costuma levar o particípio ao feminino, mesmo para homem: *L'ho vista ieri, dottore*."],
+      ["Cartas e e-mails", "Abertura: *Gentile signora Rossi* ou *Egregio dottor Bianchi*. Pedido: *Le sarei grato se potesse...* Fecho: *Cordiali saluti* ou *Distinti saluti*."],
+      ["Títulos", "*Signore, dottore* e *professore* perdem o e antes do nome: *il signor Rossi, il dottor Bianchi*. Ao falar de alguém, leva artigo; ao falar com a pessoa, não: *buongiorno, signor Rossi*."],
+      ["Impessoalidade", "Textos formais evitam *io*: *si comunica che, è vietato, è necessario, si richiede*. Para *voi* formal no plural, hoje se usa *voi*; *Loro* é raro."],
+    ],
+    why: [
+      "*Ringraziare* pede objeto direto, e o pronome direto de *Lei* é *La*.",
+      "Escreve-se “a alguém”, e o pronome indireto de *Lei* é *Le*.",
+      "A expressão fixa é *si prega di* + infinitivo.",
+      "*Rivolgersi a* pede a preposição, que se junta ao artigo: *a + la quale* vira *alla quale*.",
+      "É um particípio presente usado como adjetivo: *proveniente*. O gerúndio não qualifica um substantivo.",
+      "Com *Lei*, o imperativo usa o congiuntivo, com o pronome antes: *mi dica*. *Di'* é para *tu*.",
+    ],
+  },
+];

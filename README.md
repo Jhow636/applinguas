@@ -26,3 +26,11 @@ O duelo entre amigos precisa desse servidor. Na Vercel ele roda em `api/ws.js`, 
 ## Áudios gravados
 
 Preencha `.env` com a chave da Azure Speech e rode `npm run amostra` (para comparar vozes), `npm run audio` e `npm run build`. Depois de adicionar palavras, rode `npm run audio` de novo: ele gera só o que falta.
+
+## Tradução livre, pronúncia e motivos dos erros
+
+- `src/translate.js` corrige a tradução digitada comparando com a frase do curso e suas variantes. Não usa IA: uma tradução correta, mas diferente, pode ser aceita pela própria pessoa.
+- `src/why.js` monta o quadro "Sua resposta, Correto, Motivo". Em italiano, cada frase tem o próprio motivo em `src/data-it-more-a.js` e `-b.js`; em japonês e russo, aparece a regra do tópico.
+- `src/sounds-it.js` tem os sons do italiano. `src/gloss-it.js` traduz os exemplos das explicações.
+- `src/scope.js` guarda a escolha de níveis e tópicos do duelo e da tradução.
+- Os temas de italiano seguem o índice de https://onlineitalianclub.com. Textos e exemplos são próprios.

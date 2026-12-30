@@ -1,5 +1,6 @@
 import { DATA, esc, joinTokens, state } from "./core.js";
-import { gapParts, speechParts } from "./explain.js";
+import { gapParts, grammarParts } from "./explain.js";
+import { cell, rich } from "./why.js";
 import { Voice, sayItem } from "./voice.js";
 
 const P = {
@@ -34,9 +35,9 @@ export const gapSentence = (s, shown) => `<p class="sentence" lang="${s.lang}">$
   i === s.gap ? `<span class="gap">${shown ? esc(t) : ""}</span>` : `<span>${esc(t)}</span>`)}</p><p class="ex">${esc(s.ans)}</p>${s.hint ? `<p class="clue">${esc(s.hint)}</p>` : ""}${askButton(s, !!shown)}`;
 
 export function grammarBody(u, examples = 9) {
-  const { body, table } = u.grammar, lang = u.sents[0].lang, key = `${lang}-${u.sents[0].unit}`;
-  return `${Voice.canSystem("pt") ? `<button class="small listen" data-explain="${key}">${icon("sound")}<span>Ouvir explicação</span></button>` : ""}<p class="body">${esc(body)}</p>${table ? `<div class="scroll" tabindex="0" role="group" aria-label="Tabela de formas"><table><thead><tr>${table[0].map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
-    <tbody>${table.slice(1).map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
+  const { body, table, more } = u.grammar, gloss = new Set(), lang = u.sents[0].lang, key = `${lang}-${u.sents[0].unit}`;
+  return `${Voice.canSystem("pt") ? `<button class="small listen" data-explain="${key}">${icon("sound")}<span>Ouvir explicação</span></button>` : ""}<p class="body">${rich(lang, body, gloss)}</p>${table ? `<div class="scroll" tabindex="0" role="group" aria-label="Tabela de formas"><table><thead><tr>${table[0].map((c) => `<th>${cell(lang, c)}</th>`).join("")}</tr></thead>
+    <tbody>${table.slice(1).map((r) => `<tr>${r.map((c, i) => (i ? `<td>${cell(lang, c)}</td>` : `<th scope="row">${cell(lang, c)}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>` : ""}${(more || []).map(([t, x]) => `<h3 class="point">${esc(t)}</h3><p class="body">${rich(lang, x, gloss)}</p>`).join("")}${more ? `<h3 class="point">Frases de exemplo</h3>` : ""}
     <ul class="examples">${u.sents.slice(0, examples).map((x, i) => `<li><div><b lang="${x.lang}">${esc(x.w)}</b>${reading(x)}<span>${esc(x.ans)}</span></div>${Voice.can(lang) ? `<button class="play mini" data-example="${key}-${i}" aria-label="Ouvir: ${esc(x.w)}">${icon("sound")}</button>` : ""}</li>`).join("")}</ul>`;
 }
 
@@ -57,7 +58,7 @@ document.addEventListener("click", (ev) => {
     const [l, u] = b.dataset.explain.split("-");
     talking = b; b.querySelector("span").textContent = "Parar";
     const done = () => { if (talking === b) stopReading(); };
-    Voice.sayParts(speechParts(l, DATA[l].units[u].grammar.body), { end: done, error: done });
+    Voice.sayParts(grammarParts(l, DATA[l].units[u].grammar), { end: done, error: done });
   } else if (talking && ev.target.closest("[data-act]")) { stopReading(); Voice.stop(); } // saiu da explicação
 }, true);
 

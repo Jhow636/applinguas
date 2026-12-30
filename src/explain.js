@@ -19,6 +19,10 @@ export function gapParts(s, join) {
   return [s.tokens.slice(0, s.gap), s.tokens.slice(s.gap + 1)].map((t) => join(s.lang, t)).filter((t) => /\p{L}/u.test(t)).map((text) => ({ lang: s.lang, text }));
 }
 
+// Texto em que a língua estudada vem entre *asteriscos*.
+export const markedParts = (lang, text) => text.split("*").map((t, i) => ({ lang: i % 2 ? lang : "pt", text: t.replace(/[“”()]/g, " ").replace(/(^|\s)-(?=\p{L})/gu, "$1").replace(/\s+/g, " ").trim() })).filter((p) => /\p{L}/u.test(p.text));
+export const grammarParts = (lang, g) => [...speechParts(lang, g.body), ...(g.more || []).flatMap(([t, x]) => [{ lang: "pt", text: `${t}.` }, ...markedParts(lang, x)])];
+
 // Divide a explicação em trechos { lang, text }, na ordem em que são lidos.
 export function speechParts(lang, body) {
   const words = [...body.matchAll(WORD)].map((m) => ({ at: m.index, end: m.index + m[0].length, w: m[0].toLowerCase().replace("’", "'") }));

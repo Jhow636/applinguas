@@ -98,7 +98,8 @@ th { font-weight: 600; } tbody th { font-weight: 400; color: var(--soft); }
 .field { display: grid; gap: 6px; font-weight: 600; }
 .field.inline { display: flex; align-items: center; min-height: 44px; gap: 12px; }
 .field input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); }
-select, input:not([type]) , form input { width: 100%; min-height: 50px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 13px; background: var(--card); font-weight: 400; }
+textarea { font: inherit; color: inherit; }
+select, input:not([type]) , form input, form textarea { width: 100%; min-height: 50px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 13px; background: var(--card); font-weight: 400; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }
 .row button, .btn { flex: 1 1 130px; min-height: 52px; padding: 8px 14px; border-radius: 14px; background: var(--card); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
 .row .live { background: var(--accent); color: var(--on); }
@@ -199,3 +200,21 @@ form { display: grid; gap: 8px; }
 .code { text-transform: uppercase; letter-spacing: .2em; }
 .code.big { font: 600 60px/1.1 ui-monospace, Consolas, monospace; color: var(--accent); }
 .copy { color: var(--ink); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+form textarea { padding: 12px 14px; font-size: 20px; resize: vertical; }
+.bank .tile { box-shadow: none; }
+.tr { color: var(--soft); font-size: .88em; font-style: normal; }
+small.tr { display: block; font-weight: 400; }
+.body i { font-style: normal; font-weight: 600; }
+.point { margin-top: 18px; }
+.mistake { display: grid; gap: 8px; max-height: 42vh; overflow-y: auto; overflow-wrap: anywhere; }
+.mistake .lab { display: block; font-size: 14px; color: var(--soft); }
+.mistake .tr { display: block; font-weight: 400; }
+.mistake i, .feedback i { font-style: normal; font-weight: 600; }
+.reason { display: grid; gap: 4px; }
+.sounds { display: grid; gap: 10px; }
+.sound .group { margin: 0; gap: 10px; }
+.sound h3 { display: flex; align-items: center; gap: 6px; }
+.sound .pair { margin-top: 10px; }
+.sound summary { color: var(--accent); min-height: 44px; display: flex; align-items: center; }
+.ok { color: var(--ok); }
+nav button { min-width: 0; }

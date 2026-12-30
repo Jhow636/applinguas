@@ -1,6 +1,6 @@
 import { DATA, ITEMS, LANGS, addDays, addXP, dayKey, dueItems, esc, replaceState, save, shuffle, state, streak } from "./core.js";
-import { grammarPlan, reviewPlan, studyPlan } from "./exercises.js";
-import { startSession } from "./session.js";
+import { grammarPlan, reviewPlan, soundPlan, studyPlan } from "./exercises.js";
+import { startFree, startSession } from "./session.js";
 import { canRecognize, canRecord, recognize, startRecording, stopRecording } from "./speech.js";
 import { grammarBody, icon, reading } from "./ui.js";
 import { Voice, clipFiles, sayItem } from "./voice.js";
@@ -10,9 +10,9 @@ import { leagueCard } from "./league.js";
 import { friendCard, resumeOnline, startOnline } from "./online.js";
 
 const app = document.getElementById("app");
-const TABS = [["home", "Hoje", "home"], ["path", "Lições", "path"], ["script", "Escrita", "pen"], ["speak", "Falar", "mic"], ["grammar", "Gramática", "book"]];
+const TABS = [["home", "Hoje", "home"], ["path", "Lições", "path"], ["script", "Escrita", "pen"], ["speak", "Pronúncia", "mic"], ["grammar", "Gramática", "book"]];
 const lessons = () => (data().grammarOnly ? ["Aprender", "Praticar"] : ["Palavras 1", "Palavras 2", "Gramática e frases"]);
-const tabs = () => TABS.filter(([id]) => !data().grammarOnly || !["script", "speak"].includes(id));
+const tabs = () => TABS.filter(([id]) => !data().grammarOnly || id !== "script");
 // Título de nível (A1, A2…) antes da primeira unidade de cada um.
 const levelHead = (u, i, all) => u.level && u.level !== all[i - 1]?.level ? `<h2 class="level">${u.level} <span>${{ A1: "Do zero", A2: "Básico", B1: "Intermediário", B2: "Intermediário avançado", C1: "Avançado" }[u.level]}</span></h2>` : "";
 let tab = "home", notice = "";
@@ -52,6 +52,8 @@ const VIEWS = {
     return `<section class="hero"><p>${data().grammarOnly ? "Frase do dia" : "Palavra do dia"}</p><p class="glyph ${word.type}" lang="${state.lang}">${esc(word.w)}</p>${reading(word)}<p class="mean">${esc(word.ans)}</p>
       ${hasVoice() ? `<button class="play" data-act="say" data-v="${esc(word.id)}" aria-label="Ouvir">${icon("sound")}</button>` : ""}</section>
       <div class="actions">${review}${go}${!review && !go ? "<p>Você terminou todas as lições. As revisões aparecem aqui quando chegar a hora.</p>" : ""}</div>
+      <section class="panel rival"><div><h2>Tradução livre</h2><p class="sub">Escreva as frases em ${data().name.toLowerCase()} e veja o motivo de cada erro.</p></div><button class="small" data-act="free">Traduzir</button></section>
+      <section class="panel rival"><div><h2>Pronúncia</h2><p class="sub">Sons difíceis: ouvir, distinguir e falar.</p></div><button class="small" data-act="tab" data-v="speak">Praticar</button></section>
       ${leagueCard()}${duelCard()}${friendCard()}
       <section class="panel stats"><div><b>${xp}</b><span>de ${state.goal} pontos hoje</span></div><div><b>${streak()}</b><span>${streak() === 1 ? "dia seguido" : "dias seguidos"}</span></div>
       <div><b>${Object.keys(state[state.lang].srs).length}</b><span>itens em estudo</span></div><ul class="week" aria-label="Últimos 7 dias">${week}</ul></section>
@@ -77,7 +79,12 @@ const VIEWS = {
   speak() {
     const u = data().units[sp.unit], list = [...u.items, ...u.sents], it = list[sp.i], r = sp.res;
     const verdict = r && !r.error ? r.score >= 0.85 ? ["right", "Deu para entender bem"] : r.score >= 0.55 ? ["mid", "Quase"] : ["wrong", "Soou diferente"] : null;
-    return `<h1>Falar</h1><label class="field">Tema<select data-change="unit">${data().units.map((x, i) => `<option value="${i}" ${i === sp.unit ? "selected" : ""}>${esc(x.title)}</option>`).join("")}</select></label>
+    const done = state[state.lang].done;
+    return `<h1>Pronúncia</h1><p class="sub">Cada sessão explica um som, treina o ouvido e termina com você falando.</p>
+      <div class="sounds">${data().sounds.map((s, si) => `<section class="panel sound"><div class="group"><h3>${done[`p-${si}`] ? `<span class="ok">${icon("check")}</span><span class="sr">Concluída: </span>` : ""}${esc(s.title)}</h3><button class="small" data-act="sounds" data-v="${si}">Praticar</button></div>
+        <details><summary>Ver a dica</summary><p>${esc(s.tip)}</p><div class="pair">${s.pair.map(([w, rd, pt], pi) =>
+        `<button data-act="saypair" data-v="${si}-${pi}"><b lang="${state.lang}">${esc(w)}</b><span>${esc(rd)}</span><span>${esc(pt)}</span></button>`).join("")}</div></details></section>`).join("")}</div>
+      <h2>${data().grammarOnly ? "Frases" : "Palavras e frases"}</h2><label class="field">Tema<select data-change="unit">${data().units.map((x, i) => `<option value="${i}" ${i === sp.unit ? "selected" : ""}>${esc(x.title)}</option>`).join("")}</select></label>
       <section class="hero speak"><p>${sp.i + 1} de ${list.length}</p><p class="glyph ${it.type}" lang="${state.lang}">${esc(it.w)}</p>${reading(it)}<p class="mean">${esc(it.ans)}</p></section>
       ${hasVoice() ? `<div class="row"><button data-act="hear">${icon("sound")}Ouvir</button><button data-act="hearslow">Devagar</button></div>` : `<p class="note">Este aparelho não tem voz em ${data().name.toLowerCase()} para servir de modelo.</p>`}
       <div class="row">${canRecord ? `<button data-act="record" class="${sp.recording ? "live" : ""}" ${sp.busy ? "disabled" : ""}>${icon("mic")}${sp.recording ? "Parar" : "Gravar"}</button>` : ""}
@@ -86,9 +93,7 @@ const VIEWS = {
       ${!canRecord && !canRecognize ? `<p class="note">O microfone só funciona quando o app é aberto por um endereço https.</p>` : ""}
       <div role="status">${r ? r.error ? `<p class="note">${esc(r.error)}</p>` : `<div class="feedback ${verdict[0]}"><b>${verdict[1]}</b><p>Entendi: <span lang="${state.lang}">${esc(r.text)}</span></p></div>` : ""}</div>
       <div class="row nav"><button data-act="move" data-v="-1">Anterior</button><button data-act="move" data-v="1">Próxima</button></div>
-      ${canRecognize ? `<p class="hint">Avaliar envia o áudio ao serviço de voz do sistema (no iPhone, o da Apple) e mede se ele entendeu a frase, não o sotaque. Gravar fica só no aparelho.</p>` : ""}
-      <h2>Sons difíceis</h2>${data().sounds.map((s, si) => `<section class="panel sound"><h3>${esc(s.title)}</h3><p>${esc(s.tip)}</p><div class="pair">${s.pair.map(([w, rd, pt], pi) =>
-        `<button data-act="saypair" data-v="${si}-${pi}"><b lang="${state.lang}">${esc(w)}</b><span>${esc(rd)}</span><span>${esc(pt)}</span></button>`).join("")}</div></section>`).join("")}`;
+      ${canRecognize ? `<p class="hint">Avaliar envia o áudio ao serviço de voz do sistema (no iPhone, o da Apple) e mede se ele entendeu a frase, não o sotaque. Gravar fica só no aparelho.</p>` : ""}`;
   },
   grammar() {
     return `<h1>Gramática</h1>${data().units.map((u, ui, all) => `${levelHead(u, ui, all)}<details class="panel"><summary>${esc(u.grammar.title)}</summary>${grammarBody(u)}
@@ -133,6 +138,8 @@ const ACTS = {
   saypair(v) { const [a, b] = v.split("-"); Voice.say(state.lang, data().sounds[a].pair[b][0]); },
   lesson(v) { lesson(...v.split("-").map(Number)); },
   duel() { startDuel(draw); },
+  free() { startFree(draw); },
+  sounds(v) { resetSpeak({ unit: sp.unit, i: sp.i }); startSession({ plan: soundPlan(state.lang, +v, hasVoice()), kind: "sound", doneKey: `p-${v}`, closed: draw }); },
   friend() { startOnline(draw); },
   review() { startSession({ plan: reviewPlan(dueItems(state.lang), hasVoice()), kind: "review", closed: draw }); },
   drill(v) {

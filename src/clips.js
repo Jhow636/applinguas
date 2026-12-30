@@ -36,7 +36,7 @@ export function allClips(items) {
     const texts = [
       ...[...items[lang].values()].map(speechText),
       ...DATA[lang].units.flatMap((u) => u.sents.map(speechText)),
-      ...DATA[lang].sounds.flatMap((s) => s.pair.map(([w]) => clean(w))),
+      ...DATA[lang].sounds.flatMap((s) => [...s.pair.map(([w]) => clean(w)), ...(s.ear || []).flatMap(([a, b]) => [a, b])]),
     ];
     for (const text of texts) out.set(clipId(lang, text), { lang, text });
   }

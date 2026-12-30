@@ -5,6 +5,7 @@ import { earn, promotion } from "./league.js";
 import { RIVALS, duelQuestions, limit, missed, recordDuel, remember, rivalIndex, rivalTurn, score } from "./duel-rules.js";
 import { askButton, facts, gapSentence, icon, reading } from "./ui.js";
 import { Voice, sayItem } from "./voice.js";
+import { mistake } from "./why.js";
 import { picker, scopeLabel } from "./scope.js";
 
 const root = document.getElementById("session"), app = document.getElementById("app");
@@ -91,7 +92,7 @@ function draw() {
       <div class="stage">${field === "gap" ? gapSentence(it, r) : toWord ? `<p class="mean lone">${esc(it.ans)}</p>` : `<p class="glyph word" lang="${d.lang}">${esc(it.w)}</p>${reading(it)}${askButton(it, true)}`}</div>
       <div class="opts">${opts.map((o, i) => `<button class="opt ${!r ? "" : o.ok ? "right" : d.pick === i ? "wrong" : "dim"}" data-act="dpick" data-v="${i}" ${r ? "disabled" : ""} ${toWord ? `lang="${d.lang}"` : ""}>${esc(o.label)}${r && d.turn.pick === i ? `<span class="rpick" lang="pt-BR">${d.r.name}</span>` : ""}</button>`).join("")}</div></main>
       <footer>${r ? `<div class="feedback ${r.ok ? "right" : "wrong"}" role="status"><b>${r.ok ? (r.pts.you === 3 ? "Certo, e antes do adversário: +3" : "Certo: +2") : r.late ? "O tempo acabou" : "Ainda não"}</b>
-        <p>${facts(it)}</p><button class="cta" data-act="dnext">${d.i + 1 < d.q.length ? "Próxima" : "Ver resultado"}</button></div>` : ""}</footer>`;
+        ${r.ok ? `<p>${facts(it)}</p>` : mistake(it, { field, pick: opts[d.pick]?.label }, facts(it))}<button class="cta" data-act="dnext">${d.i + 1 < d.q.length ? "Próxima" : "Ver resultado"}</button></div>` : ""}</footer>`;
   } else {
     const up = RIVALS[d.lang][d.index + 1];
     const [title, text] = {
