@@ -20,11 +20,13 @@ export function gapParts(s, join) {
 }
 
 // Texto em que a língua estudada vem entre *asteriscos*.
-export const markedParts = (lang, text) => text.split("*").map((t, i) => ({ lang: i % 2 ? lang : "pt", text: t.replace(/[“”()]/g, " ").replace(/(^|\s)-(?=\p{L})/gu, "$1").replace(/\s+/g, " ").trim() })).filter((p) => /\p{L}/u.test(p.text));
+// Em português, uma fala por frase: trechos longos demais são cortados por alguns navegadores.
+export const markedParts = (lang, text) => text.split("*").flatMap((x, i) => (i % 2 ? [x] : x.match(/[^.!?]+[.!?]*/g) || []).map((t) => ({ t, i }))).map(({ t, i }) => ({ lang: i % 2 ? lang : "pt", text: t.replace(/[“”()…]/g, " ").replace(/(^|\s)-(?=\p{L})/gu, "$1").replace(/\s+/g, " ").trim() })).filter((p) => /\p{L}/u.test(p.text));
 export const grammarParts = (lang, g) => [...speechParts(lang, g.body), ...(g.more || []).flatMap(([t, x]) => [{ lang: "pt", text: `${t}.` }, ...markedParts(lang, x)])];
 
 // Divide a explicação em trechos { lang, text }, na ordem em que são lidos.
 export function speechParts(lang, body) {
+  if (body.includes("*")) return markedParts(lang, body);
   const words = [...body.matchAll(WORD)].map((m) => ({ at: m.index, end: m.index + m[0].length, w: m[0].toLowerCase().replace("’", "'") }));
   if (lang === "it") {
     words.forEach((x) => { x.own = ITALIAN.has(x.w); });
@@ -44,19 +46,21 @@ export function speechParts(lang, body) {
   return parts.map((p) => ({ lang: p.lang, text: p.text.replace(/[“”〜+()]/g, " ").replace(/(^|\s)-(?=\p{L})/gu, "$1").replace(/[-\s]+$/, "").replace(/\s+/g, " ").trim() }));
 }
 
-/* ---------- Tabelas (só o italiano tem) ---------- */
-const VERB = /(are|ere|ire|arsi)$/, HEAD = new Set("il lo la i gli le".split(" "));
+/* ---------- Tabelas (italiano e francês) ---------- */
+// PTCOL: colunas escritas em português. PTROW: rótulos de linha em português.
+const PTCOL = /^(Sentido|Uso|Função|Tempo|Situação|Ordem|Tipo|Substitui|Vem com)$/, PTROW = /^(-|\d|(masc|fem)\.|(real|possível|irreal|definido|indefinido|partitivo|sozinho|isto)$|com )/;
+const VERB = /(are|ere|ire|arsi|er|ir|re)$/, HEAD = new Set("il lo la i gli le".split(" "));
 // O que falar em cada célula, ou "" quando ela é um rótulo em português ou só uma terminação.
 export function cellSpeech(table, r, c) {
   const t = table[r][c].replace("…", "").trim();
   if (!r) return VERB.test(t) || HEAD.has(t) ? t : "";
-  return /^-|^(masc|fem)\.|^(real|possível|irreal)$/.test(t) ? "" : t;
+  return PTROW.test(t) || PTCOL.test(table[0][c]) ? "" : t;
 }
 // A tabela inteira: conjugações vão verbo por verbo, com o pronome (“io sono, tu sei”); as outras, linha por linha.
 export function tableParts(lang, table) {
   const rows = table.map((_, i) => i).slice(1), say = (r, c) => cellSpeech(table, r, c);
   const lines = VERB.test(table[0][1])
-    ? table[0].slice(1).map((_, k) => `${say(0, k + 1)}: ${rows.map((r) => `${table[1][0] === "io" ? `${say(r, 0).split(",")[0]} ` : ""}${say(r, k + 1)}`).join(", ")}`)
+    ? table[0].slice(1).map((_, k) => `${say(0, k + 1)}: ${rows.map((r) => (/^(io|(que )?je)$/.test(table[1][0]) ? `${say(r, 0).split(",")[0]} ${say(r, k + 1)}`.replace(/je (?=[aeiouéêh])/, "j'") : say(r, k + 1))).join(", ")}`)
     : rows.map((r) => table[r].map((_, c) => say(r, c)).filter(Boolean).join(", "));
   return lines.map((text) => ({ lang, text }));
 }

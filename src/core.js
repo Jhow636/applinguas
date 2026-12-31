@@ -3,13 +3,14 @@ import { DATA } from "./data.js";
 import "./data-ja.js";
 import "./data-ru.js";
 import "./data-it.js";
+import "./data-fr.js";
 export { DATA };
 
 /* ---------- Conteúdo indexado ---------- */
-export const LANGS = ["ja", "ru", "it"];
+export const LANGS = ["ja", "ru", "it", "fr"];
 export const ITEMS = Object.fromEntries(LANGS.map((l) => [l, new Map()]));
 
-// Junta os blocos de uma frase. Em italiano, L' e un' grudam na palavra seguinte.
+// Junta os blocos de uma frase. Em italiano e francês, L' e un' grudam na palavra seguinte.
 export const joinTokens = (lang, tokens, render = (t) => t) => tokens.reduce((out, t, i) =>
   out + (i && !tokens[i - 1].endsWith("'") ? DATA[lang].joiner : "") + render(t, i), "");
 
@@ -152,6 +153,11 @@ export function fillOk(s, text) {
   const typed = norm(text), accented = typed.replace(/([aeiou])'(?=\s|$)/g, "$1\u0300").normalize("NFC");
   return [s.tokens[s.gap], ...s.also].map(norm).some((x) => x === typed || x === accented);
 }
+
+// Som aproximado do francês: vert, verre e vers se pronunciam igual, e o reconhecedor de voz pode escrever qualquer um.
+export const frSound = (s) => s.toLowerCase().normalize("NFC").replace(/œ/g, "oe").split(/[\s'’-]+/).map((w) => w
+  .replace(/[.,?!]/g, "").replace(/h(?!$)/g, (h, i) => (/[cp]/.test(w[i - 1] || "") ? h : "")).replace(/eau|au/g, "o").replace(/ph/g, "f")
+  .replace(/(er|ez|ée?s?|et|ai|ais|ait|aient)$/, "é").replace(/[sxtdpz]+$/, "").replace(/e$/, "").replace(/(\p{L})\1/gu, "$1")).join("");
 
 export function similarity(a, b) {
   a = [...plain(a)]; b = [...plain(b)];

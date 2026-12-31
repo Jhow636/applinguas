@@ -2,7 +2,7 @@
 import { DATA, ITEMS, plain, similarity } from "./core.js";
 
 const strip = (w) => w.normalize("NFD").replace(/[\u0300-\u036f']/g, "");
-const wordsOf = (t) => t.toLowerCase().normalize("NFC").replace(/[\u2018\u2019`´]/g, "'").replace(/[.,?!;:"“”«»…()]/g, " ")
+const wordsOf = (t, lang) => (lang === "fr" ? t.replace(/œ/gi, "oe").replace(/-/g, " ") : t).toLowerCase().normalize("NFC").replace(/[\u2018\u2019`´]/g, "'").replace(/[.,?!;:"“”«»…()]/g, " ")
   .replace(/'(?=\p{L})/gu, "' ").trim().split(/\s+/).filter(Boolean);
 
 /* ---------- Comparação palavra a palavra ---------- */
@@ -22,7 +22,7 @@ export function align(a, b, same = (x, y) => x === y, soft = (x, y) => strip(x) 
 }
 
 /* ---------- Italiano ---------- */
-const PAIRS = new Set(["e", "si", "la", "da", "ne", "se", "te", "li", "di"]); // com e sem acento são palavras diferentes
+const PAIRS = { it: new Set(["e", "si", "la", "da", "ne", "se", "te", "li", "di"]), fr: new Set(["a", "ou", "la", "sur", "du", "des"]) }; // com e sem acento são palavras diferentes
 const CLITIC = new Set("non mi ti si ci vi lo la l' li le gli ne".split(" "));
 const FITS = {
   io: /^(?!.*(mo|te|no)$).*(o|ò|ei|ii|i)$|sia|abbia|vada/, tu: /(i|sia|abbia|vada|torni)$/, noi: /mo$/, voi: /te$/,
@@ -39,23 +39,27 @@ function freePronoun(step, a) {
   return !!a[i] && FITS[w].test(a[i]);
 }
 
-const ARTICLE = {
+const ARTICLE = { it: {
   il: "vem antes de masculino singular com consoante comum", lo: "vem antes de masculino singular com s + consoante, z, gn, ps ou y", "l'": "vem antes de vogal, no singular",
   la: "vem antes de feminino singular com consoante", i: "vem antes de masculino plural com consoante comum", gli: "vem antes de masculino plural com vogal, z ou s + consoante", le: "vem antes de feminino plural",
   un: "vem antes de masculino singular, sem apóstrofo", uno: "vem antes de masculino com s + consoante, z, gn, ps ou y", una: "vem antes de feminino com consoante", "un'": "vem antes de feminino com vogal, com apóstrofo",
-};
-const PREP = new Set("di a da in con su per tra fra del dello dell' della dei degli delle al allo all' alla ai agli alle dal dallo dall' dalla dai dagli dalle nel nello nell' nella nei negli nelle sul sullo sull' sulla sui sugli sulle".split(" "));
+}, fr: {
+  le: "vem antes de masculino singular com consoante", la: "vem antes de feminino singular com consoante", "l'": "vem antes de vogal ou h mudo, no singular", les: "vem antes de plural",
+  un: "vem antes de masculino singular", une: "vem antes de feminino singular", des: "vem antes de plural, quando não se diz quais",
+} };
+const PREP = { it: new Set("di a da in con su per tra fra del dello dell' della dei degli delle al allo all' alla ai agli alle dal dallo dall' dalla dai dagli dalle nel nello nell' nella nei negli nelle sul sullo sull' sulla sui sugli sulle".split(" ")), fr: new Set("à au aux en dans de du d' chez sur sous pour par avec depuis pendant".split(" ")) };
 const q = (w) => `*${w}*`;
 
 function note(lang, { u, m, soft }) {
+  const art = ARTICLE[lang];
   if (u && m) {
     if (soft) return `Acento: escreva ${q(m)}, e não ${q(u)}.`;
-    if (ARTICLE[m] && ARTICLE[u]) return `Artigo: use ${q(m)}, que ${ARTICLE[m]}, e não ${q(u)}.`;
-    if (lang === "it" && PREP.has(m) && PREP.has(u)) return `Preposição: aqui é ${q(m)}, e não ${q(u)}.`;
+    if (art?.[m] && art[u]) return `Artigo: use ${q(m)}, que ${art[m]}, e não ${q(u)}.`;
+    if (PREP[lang]?.has(m) && PREP[lang].has(u)) return `Preposição: aqui é ${q(m)}, e não ${q(u)}.`;
     if (strip(u).slice(0, 3) === strip(m).slice(0, 3) && similarity(u, m) >= 0.5) return `Forma: você escreveu ${q(u)}; aqui a forma certa é ${q(m)}.`;
     return `No lugar de ${q(u)}, use ${q(m)}.`;
   }
-  if (m) return ARTICLE[m] && lang === "it" ? `Faltou o artigo ${q(m)}.` : `Faltou ${q(m)}.`;
+  if (m) return art?.[m] ? `Faltou o artigo ${q(m)}.` : `Faltou ${q(m)}.`;
   return `Sobrou ${q(u)}.`;
 }
 
@@ -124,10 +128,10 @@ export function checkTranslation(s, text) {
   const latin = s.lang === "ru" && /[a-z]/i.test(text), ru = s.lang === "ru";
   const refs = latin ? [s.r] : [s.w, ...s.orders, ...s.also.map((x) => s.tokens.map((t, i) => (i === s.gap ? x : t)).join(" "))];
   const same = ru ? (x, y) => plain(x) === plain(y) : undefined;
-  const a = wordsOf(text);
-  const best = refs.map((r) => { const b = wordsOf(r); return { b, ...align(a, b, same) }; }).map((r) => {
-    const steps = ru ? r.steps : r.steps.filter((x) => !freePronoun(x, a));
-    return { ...r, steps, hard: steps.filter((x) => !x.soft || PAIRS.has(strip(x.m))) };
+  const a = wordsOf(text, s.lang);
+  const best = refs.map((r) => { const b = wordsOf(r, s.lang); return { b, ...align(a, b, same) }; }).map((r) => {
+    const steps = s.lang !== "it" ? r.steps : r.steps.filter((x) => !freePronoun(x, a));
+    return { ...r, steps, hard: steps.filter((x) => !x.soft || PAIRS[s.lang]?.has(strip(x.m))) };
   }).sort((x, y) => x.hard.length - y.hard.length || x.cost - y.cost)[0];
   if (!best.hard.length) return { ok: true, notes: best.steps.map((x) => note(s.lang, x)) };
   const sorted = (l) => l.map((w) => (ru ? plain(w) : w)).sort().join(" ");

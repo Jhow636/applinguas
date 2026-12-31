@@ -1,5 +1,5 @@
 // Gravar a própria voz e, quando o aparelho permite, pedir ao reconhecedor para transcrever.
-import { DATA, similarity } from "./core.js";
+import { DATA, frSound, similarity } from "./core.js";
 
 const Recognition = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
 export const canRecognize = !!Recognition;
@@ -15,7 +15,7 @@ export function recognize(it) {
     r.onresult = (e) => {
       const best = [...e.results[0]].map((a) => ({
         text: a.transcript,
-        score: Math.max(...[it.w, it.k].filter(Boolean).map((x) => similarity(x, a.transcript))),
+        score: Math.max(...[it.w, it.k].filter(Boolean).map((x) => Math.max(similarity(x, a.transcript), it.lang === "fr" ? similarity(frSound(x), frSound(a.transcript)) : 0))),
       })).sort((a, b) => b.score - a.score)[0];
       out = best;
     };

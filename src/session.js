@@ -111,7 +111,7 @@ const VIEWS = {
     : `<h2>${e.it.type === "char" ? "Qual é a letra?" : `Como se diz em ${DATA[e.it.lang].name.toLowerCase()}?`}</h2><div class="stage"><p class="mean lone">${esc(e.it.ans)}</p></div>${optionList(e, e.it.lang)}`,
   free: (e) => `<h2>Traduza para o ${DATA[s.lang].name.toLowerCase()}</h2><p class="mean lone">${esc(e.it.ans)}</p>
     <form data-form="type"><textarea name="a" rows="3" lang="${s.lang}" ${s.res ? "readonly" : ""} aria-label="Sua tradução" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false">${esc(s.typed)}</textarea>
-    ${s.lang === "it" ? "" : `<p class="hint">Vale usar letras latinas.</p>`}</form>
+    ${{ it: "", fr: `<p class="hint">Aqui, “você” é <i lang="fr">tu</i>, e “vocês” e “o senhor” são <i lang="fr">vous</i>.</p>` }[s.lang] ?? `<p class="hint">Vale usar letras latinas.</p>`}</form>
     ${s.res ? "" : s.bank ? `<div class="tiles bank" lang="${s.lang}">${e.bank.map((t) => `<span class="tile">${esc(t)}</span>`).join("")}</div>` : `<button class="link" data-act="bank">Mostrar as palavras fora de ordem</button>`}`,
   sound: (e) => `<h2>${esc(e.sound.title)}</h2><p class="body">${esc(e.sound.tip)}</p><ul class="examples">${e.sound.pair.map(([w, r, pt]) =>
     `<li><div><b lang="${s.lang}">${esc(w)}</b><span>${esc(r)} · ${esc(pt)}</span></div>${Voice.can(s.lang) ? `<button class="play mini" data-act="word" data-v="${esc(w)}" aria-label="Ouvir: ${esc(w)}">${icon("sound")}</button>` : ""}</li>`).join("")}</ul><p class="hint">As maiúsculas mostram a sílaba forte. A leitura é aproximada: siga o áudio.</p>`,
@@ -124,7 +124,7 @@ const VIEWS = {
       <div class="row">${canRecord ? `<button data-act="record" class="${m.rec ? "live" : ""}" ${m.busy ? "disabled" : ""}>${icon("mic")}${m.rec ? "Parar" : "Gravar"}</button>` : ""}${m.url ? `<button data-act="myvoice">${icon("play")}Minha voz</button>` : ""}
       ${canRecognize ? `<button data-act="judge" class="${m.busy ? "live" : ""}" ${m.busy || m.rec ? "disabled" : ""}>${m.busy ? "Fale agora…" : "Avaliar"}</button>` : ""}</div>
       ${!canRecord && !canRecognize ? `<p class="note">O microfone só funciona quando o app é aberto por um endereço https. Repita em voz alta e siga.</p>` : ""}
-      <div role="status">${r?.error ? `<p class="note">${esc(r.error)}</p>` : level ? `<div class="feedback ${level[0]}"><b>${level[1]}</b><p>Entendi: <span lang="${s.lang}">${esc(r.text)}</span></p>${level[0] === "right" ? "" : `<p>${esc(heardReason(e.it.w, r.text) || e.tip)}</p>`}</div>` : ""}</div>
+      <div role="status">${r?.error ? `<p class="note">${esc(r.error)}</p>` : level ? `<div class="feedback ${level[0]}"><b>${level[1]}</b><p>Entendi: <span lang="${s.lang}">${esc(r.text)}</span></p>${level[0] === "right" ? "" : `<p>${esc(heardReason(e.it.w, r.text, s.lang) || e.tip)}</p>`}</div>` : ""}</div>
       ${canRecognize ? `<p class="hint">Avaliar envia o áudio ao serviço de voz do sistema. Ele mede se entendeu a palavra, não o sotaque.</p>` : ""}`;
   },
   listen: (e) => `<h2>${e.it.type === "char" ? "Que letra você ouviu?" : "O que você ouviu?"}</h2>
@@ -166,7 +166,7 @@ function footer(e) {
 
 function draw() {
   if (s.over) {
-    root.innerHTML = `<div class="over"><p class="glyph word" lang="${s.lang}">${{ ja: "できた", ru: "Гото\u0301во", it: "Fatto!" }[s.lang]}</p><h2>Sessão concluída</h2>${promotion(s.up)}
+    root.innerHTML = `<div class="over"><p class="glyph word" lang="${s.lang}">${{ ja: "できた", ru: "Гото\u0301во", it: "Fatto!", fr: "Bravo !" }[s.lang]}</p><h2>Sessão concluída</h2>${promotion(s.up)}
       <dl><div><dt>Acertos</dt><dd>${s.right} de ${s.asked}</dd></div><div><dt>Pontos</dt><dd>+${s.xp}</dd></div></dl>
       <p class="hint">${s.missed.size ? `${s.missed.size === 1 ? "1 item errado volta" : `${s.missed.size} itens errados voltam`} mais cedo na revisão.` : "Tudo certo. A próxima revisão fica mais espaçada."}</p></div>
       <footer><button class="cta" data-act="quit">Voltar ao início</button></footer>`;

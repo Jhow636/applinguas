@@ -1,6 +1,6 @@
 # Línguas
 
-App web instalável (PWA) para estudar japonês, russo e gramática italiana em português.
+App web instalável (PWA) para estudar japonês, russo e a gramática de italiano e francês em português.
 
 - `npm run dev`: abre em http://localhost:5173 para desenvolver
 - `npm test`: testa conteúdo, exercícios e repetição espaçada
@@ -14,6 +14,7 @@ O duelo entre amigos precisa desse servidor. Na Vercel ele roda em `api/ws.js`, 
 
 - `src/data-ja.js`, `src/data-ja-2.js`, `src/data-ru.js` e `src/data-ru-2.js`: palavras, frases, gramática e sons. O formato está no topo de cada arquivo. O progresso é ligado à grafia da palavra, então corrigir a grafia reinicia aquela palavra.
 - `src/data-it-a.js` (A1 e A2) e `src/data-it-b.js` (B1 a C1): curso de gramática italiana
+- `src/data-fr-a.js` (A1 e A2) e `src/data-fr-b.js` (B1 a C1): curso de gramática francesa. Texto, tabela, frases e motivos ficam juntos. `src/sounds-fr.js` tem os sons e `src/gloss-fr.js`, a tradução das tabelas.
 - `src/exercises.js`: tipos e ordem dos exercícios
 - `src/duel-rules.js`: adversários, dificuldade e pontuação do duelo
 - `server/rooms.mjs`: salas, perguntas, tempo e placar do duelo entre amigos. A tela fica em `src/online.js`.
@@ -34,3 +35,4 @@ Preencha `.env` com a chave da Azure Speech e rode `npm run amostra` (para compa
 - `src/sounds-it.js` tem os sons do italiano. `src/gloss-it.js` traduz os exemplos das explicações.
 - `src/scope.js` guarda a escolha de níveis e tópicos do duelo e da tradução.
 - Os temas de italiano seguem o índice de https://onlineitalianclub.com. Textos e exemplos são próprios.
+- Os temas de francês seguem o índice por nível de https://www.lawlessfrench.com. Textos e exemplos são próprios.

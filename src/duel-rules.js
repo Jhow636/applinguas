@@ -21,6 +21,7 @@ const NAMES = {
   ja: [["Yuki", "ユ"], ["Haruto", "ハ"], ["Sakura", "サ"], ["Kenji", "ケ"], ["Aiko", "ア"]],
   ru: [["Misha", "М"], ["Olya", "О"], ["Dima", "Д"], ["Katya", "К"], ["Ivan", "И"]],
   it: [["Giulia", "G"], ["Marco", "M"], ["Chiara", "C"], ["Luca", "L"], ["Elena", "E"]],
+  fr: [["Léa", "L"], ["Hugo", "H"], ["Camille", "C"], ["Louis", "L"], ["Inès", "I"]],
 };
 export const RIVALS = Object.fromEntries(Object.entries(NAMES).map(([l, ns]) => [l, ns.map(([name, mark], i) => ({ name, mark, ...SKILL[i], fast: SKILL[i].fast * pace(l), slow: SKILL[i].slow * pace(l) }))]));
 

@@ -4,10 +4,11 @@ import { DATA } from "./data.js";
 import "./data-ja.js";
 import "./data-ru.js";
 import "./data-it.js";
+import "./data-fr.js";
 import { cellSpeech } from "./explain.js";
 
 // Troque aqui a voz e rode `npm run audio` de novo.
-export const VOICES = { ja: "ja-JP-NanamiNeural", ru: "ru-RU-SvetlanaNeural", it: "it-IT-ElsaNeural" };
+export const VOICES = { ja: "ja-JP-NanamiNeural", ru: "ru-RU-SvetlanaNeural", it: "it-IT-ElsaNeural", fr: "fr-FR-DeniseNeural" };
 
 const clean = (s) => s.replace(/\u0301/g, "");
 const toKatakana = (c) => c.replace(/[ぁ-ゖ]/g, (x) => String.fromCharCode(x.charCodeAt(0) + 0x60));
